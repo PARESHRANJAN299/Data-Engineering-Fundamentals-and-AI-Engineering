@@ -123,6 +123,58 @@ flowchart LR
 
 ---
 
+## 5. Idempotency (safe to run again)
+
+**Idempotency** means a job produces the **same result no matter how many times it runs**. Running it twice — because of a retry, a restart, or an accidental re-run — never creates duplicates or corrupts the data.
+
+This matters because pipelines fail and get retried all the time. A job that is *not* idempotent will insert the same rows again on every retry.
+
+> **Analogy:** Idempotent is like a light switch set to "ON" — flipping it to ON again changes nothing. Not idempotent is like adding a scoop of sugar each time you check your tea; every re-check makes it worse.
+
+**Without idempotency — plain INSERT**
+
+```mermaid
+flowchart LR
+    A[(Source<br/>100 records)] --> B[Insert records]
+    B --> C{Fails after<br/>80 records}
+    C -->|retry same insert| D[Insert records again]
+    D --> E[(Target)]
+    E --> F["Result: DUPLICATES<br/>(first 80 inserted twice)"]
+```
+
+**With idempotency — UPSERT / MERGE**
+
+```mermaid
+flowchart LR
+    A2[(Source<br/>100 records)] --> B2[Upsert / MERGE on key]
+    B2 --> C2{Fails after<br/>80 records}
+    C2 -->|retry same upsert| D2[Upsert / MERGE again]
+    D2 --> E2[(Target)]
+    E2 --> F2["Result: NO DUPLICATES<br/>(existing rows updated, not re-added)"]
+```
+
+**How to make a load idempotent**
+
+| Technique | How it prevents duplicates |
+|---|---|
+| **MERGE / UPSERT on a business key** | Existing rows are updated, new rows inserted — never re-added |
+| **Overwrite a partition** | The whole partition is replaced, so a retry produces the same state |
+| **Hash / change comparison** | If the data hasn't changed, the job does nothing on re-run |
+
+```sql
+-- Idempotent load with MERGE (Databricks / Delta)
+MERGE INTO target t
+USING source s
+ON t.id = s.id
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;
+-- re-running this never creates duplicate ids
+```
+
+> **Key point:** A retry should never change the outcome. Design loads with MERGE/upsert (or partition overwrite) so they are safe to run again and again.
+
+---
+
 ## The Common Thread
 
 All of these ideas line up on a single axis:
