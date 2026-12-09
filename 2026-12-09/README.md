@@ -1,18 +1,20 @@
-# 2026-12-09 — Data Movement & Processing Concepts
+# Data Movement & Processing — Core Concepts
 
-Today I learned the four core ideas about **how data moves in** and **how it gets processed**. All four come in pairs/triples, and the theme is the same: *use the simple option by default, the real-time option only when truly needed.*
+A clear, beginner-friendly guide to **how data moves into a system** and **how it gets processed**. These concepts come in pairs/triples, and share one guiding principle:
+
+> **Use the simple option by default. Use the real-time / advanced option only when the use case genuinely needs it.**
 
 ---
 
 ## 1. CDC vs Incremental Load
 
-**Incremental Load** = a *strategy* for loading. Load only the **new or updated** rows since the last run (using a timestamp or ID). Deletes are **not** detected by default.
+**Incremental Load** is a *loading strategy*: load only the **new or updated** rows since the last run, usually identified by a timestamp or an increasing ID. Deletes are **not** detected by default.
 
-**CDC (Change Data Capture)** = a *technique* for capturing changes. It captures **INSERT, UPDATE, and DELETE** — usually by reading the database transaction log.
+**CDC (Change Data Capture)** is a *change-capture technique*: it captures **INSERT, UPDATE, and DELETE** operations — commonly by reading the database transaction log.
 
-> **Analogy:** Incremental = "give me everything added since yesterday." CDC = a CCTV camera that records *every* change, including when something is removed.
+> **Analogy:** Incremental Load says "give me everything added or changed since yesterday." CDC is like a CCTV camera that records *every* change — including when something is removed.
 
-> **Remember:** CDC does **not** give you power to delete — it *captures* deletes that already happen in the source. Need deletes or real-time? → CDC. Just new/updated data, batch is fine? → Incremental.
+> **Key point:** CDC does not *perform* deletes — it *captures* the deletes that already happen in the source. Need to track deletes or need near real-time? → CDC. Only need new/updated data and batch is fine? → Incremental.
 
 ```mermaid
 flowchart LR
@@ -26,18 +28,18 @@ flowchart LR
 
 **When to use which**
 
-| Situation | Use |
+| Situation | Approach |
 |---|---|
 | Data only added/updated, good timestamp, batch is fine | **Incremental** |
 | Must track deletes | **CDC** |
-| Near real-time needed | **CDC** |
-| Simple, low complexity | **Incremental** |
+| Near real-time required | **CDC** |
+| Simplicity preferred | **Incremental** |
 
 ---
 
-## 2. CDC tools — CDF / Debezium / DMS
+## 2. CDC Tools — CDF / Debezium / DMS
 
-CDC is the **concept**. Each platform has its own **tool** to achieve it.
+CDC is the **concept**. Each platform provides its own **tool** to implement it.
 
 ```mermaid
 flowchart TD
@@ -48,35 +50,35 @@ flowchart TD
     CDC --> SNO[Snowflake Streams]
 ```
 
-> **Remember:** Same concept (CDC), different tool per platform. In **Databricks**, the tool is **Change Data Feed (CDF)** — enable it on a Delta table and it tracks every insert/update/delete.
+> **Key point:** Same concept, different tool per platform. In **Databricks**, the tool is **Change Data Feed (CDF)** — enable it on a Delta table and it tracks every insert/update/delete.
 
 ```sql
 -- Databricks: enable CDC on a Delta table
 ALTER TABLE my_table
 SET TBLPROPERTIES (delta.enableChangeDataFeed = true);
 
--- then read the changes (including deletes)
+-- read the changes (including deletes)
 SELECT * FROM table_changes('my_table', <start_version>);
--- _change_type column shows: insert / update_preimage / update_postimage / delete
+-- the _change_type column shows: insert / update_preimage / update_postimage / delete
 ```
 
 ---
 
-## 3. Push vs Pull ingestion (how data comes IN)
+## 3. Push vs Pull Ingestion (how data comes IN)
 
-**PULL** = your pipeline *asks* the source for data, on a schedule. Simpler, you control the pace.
+**PULL** — the pipeline *requests* data from the source, on a schedule. Simpler, and the pipeline controls the pace.
 
-**PUSH** = the source *sends* data to you when something happens. Real-time, but the source controls the pace.
+**PUSH** — the source *sends* data to the pipeline when an event happens. Real-time, but the source controls the pace.
 
-> **Analogy:** PULL = you go to the shop and buy the newspaper. PUSH = the newspaper is delivered to your door.
+> **Analogy:** PULL is going to the shop to buy a newspaper. PUSH is the newspaper being delivered to your door.
 
 ```mermaid
 flowchart LR
     subgraph PULL["PULL (pipeline requests)"]
-      P1[(Source)] -->|scheduled poll| P2[Your pipeline] --> P3[(Platform)]
+      P1[(Source)] -->|scheduled poll| P2[Pipeline] --> P3[(Platform)]
     end
     subgraph PUSH["PUSH (source sends)"]
-      S1[(Source)] -->|event happens → sends| S2[Your pipeline] --> S3[(Platform)]
+      S1[(Source)] -->|event happens → sends| S2[Pipeline] --> S3[(Platform)]
     end
 ```
 
@@ -84,13 +86,13 @@ flowchart LR
 
 | | PULL | PUSH |
 |---|---|---|
-| Who starts it | Your pipeline | The source |
-| Freshness | As fresh as last poll | Real-time |
-| Control | You | The source |
+| Who initiates | The pipeline | The source |
+| Freshness | As fresh as the last poll | Real-time |
+| Control | The pipeline | The source |
 | Complexity | Simpler | More complex |
 | Example | Scheduled API call | Webhook, Kafka stream |
 
-> **Remember:** Most data-engineering work is PULL (simple, in your control). PUSH only when real-time is genuinely needed.
+> **Key point:** Most ingestion is PULL (simple, controlled). PUSH is for when real-time delivery is genuinely required.
 
 ---
 
@@ -99,7 +101,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     subgraph BATCH["Batch — once a day"]
-      B1[Big group of files] --> B2[(Target)]
+      B1[Large group of records] --> B2[(Target)]
     end
     subgraph MICRO["Micro-batch — every 1-5 min"]
       M1[small] --> M2[small] --> M3[small] --> M4[(Target)]
@@ -109,31 +111,25 @@ flowchart LR
     end
 ```
 
-> **Analogy:** Batch = a big bus once a day. Micro-batch = a mini-bus every few minutes. Stream = a bike taxi taking each passenger the moment they arrive.
+> **Analogy:** Batch is a large bus once a day. Micro-batch is a mini-bus every few minutes. Stream is a bike taxi that takes each passenger the moment they arrive.
 
 **When to use which**
 
 | Approach | Frequency | Freshness | Cost | Example |
 |---|---|---|---|---|
-| **Batch** | Once a day | Old (a day) | Cheap | Nightly sales report |
+| **Batch** | Once a day | A day old | Low | Nightly sales report |
 | **Micro-batch** | Every 1–5 min | Minutes | Medium | Dashboard refresh |
-| **Stream** | Continuous | Seconds | Expensive | Fraud detection, live tracking |
+| **Stream** | Continuous | Seconds | High | Fraud detection, live tracking |
 
 ---
 
-## The big connection
+## The Common Thread
 
-All of today's ideas line up on one axis:
+All of these ideas line up on a single axis:
 
 ```mermaid
 flowchart LR
-    SIMPLE["SIMPLE / cheap / my control<br/>Incremental · Pull · Batch"] -->|only when business truly needs it| REALTIME["REAL-TIME / costly / source-driven<br/>CDC · Push · Stream"]
+    SIMPLE["SIMPLE / low-cost / controlled<br/>Incremental · Pull · Batch"] -->|only when the use case truly needs it| REALTIME["REAL-TIME / higher-cost / source-driven<br/>CDC · Push · Stream"]
 ```
 
-> **The senior skill:** choosing the right option for the need — not always reaching for the most powerful one.
-
----
-
-*These are also connected to my production work:*
-- My Google Trends, Nielsen, and Walmart pipelines are **Batch + Pull + Incremental**.
-- Nielsen SCD2 is incremental history tracking (not CDC — no deletes needed there).
+> **The engineering judgment that matters:** choosing the right option for the requirement — not reaching for the most powerful one by default.

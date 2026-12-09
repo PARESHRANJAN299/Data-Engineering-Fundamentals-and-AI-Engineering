@@ -1,28 +1,33 @@
 # Data Engineering Fundamentals & AI Engineering
 
-My daily learning journal. One folder per day (`YYYY-MM-DD`), each with a short report of what I learned that day — in plain English, with diagrams and real-world flows.
+A growing, open knowledge base of **Data Engineering** and **AI Engineering** concepts — explained simply, with diagrams and real-world flows. Published so anyone learning these topics can benefit.
 
-**Owner:** Paresh Ranjan Rout — Data / Platform Engineer
-**Goal:** build strong data-engineering + AI-engineering foundations, a little every day.
-
----
-
-## How this repo works
-
-- Every day = one dated folder (e.g. `2026-12-09/`).
-- Each folder has a `README.md` with the day's concepts, diagrams (Mermaid), and a "when to use which" section.
-- Diagrams render automatically on GitHub.
+New concepts are added regularly, organised one folder per day (`YYYY-MM-DD`).
 
 ---
 
-## Daily log
+## How this repo is organised
 
-| Date | Topics covered |
-|------|----------------|
-| [2026-12-09](./2026-12-09/) | CDC vs Incremental Load · CDC tools (CDF/Debezium/DMS) · Push vs Pull ingestion · Batch vs Micro-batch vs Stream |
+- Each dated folder covers a set of related concepts.
+- Every folder has a `README.md` with plain-English explanations, **Mermaid diagrams** (which render automatically on GitHub), and "when to use which" tables.
+- The aim is clarity for beginners, without losing the practical engineering judgment behind each choice.
 
 ---
 
-## The running theme (my takeaway so far)
+## Index
 
-> Use the **simple** option by default (batch, pull, incremental). Use the **real-time / advanced** option (stream, push, CDC) **only when the business genuinely needs it.** The senior skill is knowing *when*, not just *how*.
+| Date | Topics |
+|------|--------|
+| [2026-12-09](./2026-12-09/) | CDC vs Incremental Load · CDC tools (CDF / Debezium / DMS) · Push vs Pull ingestion · Batch vs Micro-batch vs Stream |
+
+---
+
+## A recurring principle
+
+> Across most data-engineering choices, prefer the **simple** option by default (batch, pull, incremental), and adopt the **real-time / advanced** option (stream, push, CDC) **only when the use case genuinely requires it.** The valuable skill is knowing *when* — not just *how*.
+
+---
+
+## Contributing / using this
+
+These notes are free to read and learn from. If something is unclear or could be improved, feel free to open an issue.
