@@ -175,6 +175,39 @@ WHEN NOT MATCHED THEN INSERT *;
 
 ---
 
+## 6. Retry with Exponential Backoff
+
+When a task fails, retrying immediately often fails again — the system may still be busy or rate-limited. **Exponential backoff** means waiting **longer and longer between each retry** (the wait roughly doubles each time), giving the system time to recover.
+
+> **Analogy:** If someone doesn't answer the door, you don't keep knocking every second. You wait a bit, then wait longer, then longer still — so you're not just hammering a door that can't open yet.
+
+```mermaid
+flowchart LR
+    R[Run task] --> A1{Attempt 1}
+    A1 -->|fails · wait 5s| A2{Attempt 2}
+    A2 -->|fails · wait 10s| A3{Attempt 3}
+    A3 -->|fails · wait 20s| A4{Attempt 4}
+    A4 -->|fails · wait 40s| A5{Attempt 5}
+    A5 -->|succeeds| OK([Success])
+```
+
+The wait grows: **5s → 10s → 20s → 40s …** (each about double the last). A sensible retry policy also sets a **maximum number of attempts** so it doesn't retry forever.
+
+**When to use it — and when NOT to**
+
+| Use backoff for TRANSIENT failures ✅ | Do NOT retry PERMANENT failures ❌ |
+|---|---|
+| Network blip / timeout | Bad / malformed data |
+| Rate limit (too many requests) | Broken logic or a bug |
+| Service temporarily busy | Wrong credentials / permissions |
+| Brief outage | A query that is simply invalid |
+
+> **Key point:** Retry only failures that might *fix themselves* with time. A permanent failure (bad data, broken code) will fail every attempt — retrying just wastes time and hides the real problem.
+
+> **Connects to idempotency:** retries are only *safe* if the task is idempotent. Backoff decides *when* to retry; idempotency makes sure the retry doesn't create duplicates.
+
+---
+
 ## The Common Thread
 
 All of these ideas line up on a single axis:
