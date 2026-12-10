@@ -121,3 +121,94 @@ clean = raw.dropDuplicates(["id"])
 ---
 
 > **Remember:** Deduplication = *keep one row per key* (usually the latest). It removes duplicates already in the data — while idempotency/MERGE *prevents* duplicates at write time.
+
+---
+
+# Monitoring vs Observability
+
+These two sound similar but answer **different questions**:
+
+- **Monitoring** tells you **that something failed** ("the job broke").
+- **Observability** tells you **why it failed, what was affected, and whether the data is still trustworthy.**
+
+Monitoring is the alarm. Observability is the full diagnosis.
+
+---
+
+## 1. The difference in one line
+
+| | Monitoring | Observability |
+|---|---|---|
+| Question | **Did it fail?** | **Why did it fail, what's affected, is the data trustworthy?** |
+| Output | An alert: "Job failed at 02:15 AM" | Logs, metrics, row counts, freshness, null rates, impact |
+| Think of it as | A smoke alarm 🔔 | The full fire-investigation report 🔍 |
+
+> **Analogy:** Monitoring is a smoke alarm — it beeps when there's a fire. Observability is the investigator who tells you *where* the fire started, *what* burned, and *whether the rest of the house is safe.*
+
+---
+
+## 2. What Monitoring gives you
+
+```
+✅ Job succeeded / ❌ Job failed
+🔔 Alert: "Data pipeline failed at 02:15 AM"
+```
+
+That's useful — but it only tells you *something is wrong*. It doesn't tell you **why**, or whether the data that *did* load can be trusted.
+
+---
+
+## 3. What Observability gives you
+
+Observability answers the deeper questions using several signals:
+
+| Signal | Example | What it tells you |
+|---|---|---|
+| **Logs** | `02:15 ERROR Null in user_id` | The exact error and cause |
+| **Metrics** | Rows processed 950,000 · failed 50,000 · success 95% | How much succeeded vs failed |
+| **Row counts** | Source 1,000,000 vs Target 950,000 → mismatch 50,000 | Whether data was lost (ties to reconciliation) |
+| **Freshness** | Last successful run: 2 hours ago | Whether the data is up to date |
+| **Null rate** | `user_id` null rate 5% ↑ | Whether data quality is degrading |
+| **Impact / lineage** | Downstream tables "may be affected" | Which dashboards/tables are now unreliable |
+
+> With observability you don't just know the job failed — you know **50,000 rows were dropped because of nulls in `user_id`, the data is 2 hours stale, and three downstream tables may now be wrong.**
+
+---
+
+## 4. Why both matter
+
+```
+Monitoring alone:     "The job failed." → you know there's a problem, but not what to do.
+Observability:        "It failed because of nulls in user_id; 50k rows lost;
+                       these downstream tables are affected." → you can actually fix it.
+```
+
+- **Monitoring** catches the problem fast (the alert).
+- **Observability** lets you diagnose and trust (or distrust) the data.
+
+You need **both**: the alarm *and* the diagnosis.
+
+---
+
+## 5. How it connects to earlier concepts
+
+| Observability signal | Related concept |
+|---|---|
+| Row counts (source vs target) | **Data Reconciliation** |
+| Null rate, invalid format | **Data Validation** |
+| "Rows failed" / error logs | **Dead-Letter Queue** |
+| Freshness (last successful run) | **Watermark / incremental loading** |
+
+> Observability is where all the data-quality and reliability concepts show up as **signals you can watch**.
+
+---
+
+## 6. Interview question
+
+**Q: What's the difference between monitoring and observability?**
+
+> "Monitoring tells me *that* something failed — like an alert that a pipeline broke at 02:15. Observability tells me *why* it failed, *what* was affected, and whether the data is still trustworthy — using logs, metrics, row-count reconciliation, freshness, null rates, and downstream impact. Monitoring is the smoke alarm; observability is the investigation. I need both: the alert to react fast, and the signals to diagnose and decide if downstream data can be trusted."
+
+---
+
+> **Remember:** Monitoring = *did it fail?* (the alarm). Observability = *why, what's affected, is the data trustworthy?* (the diagnosis). You need both.
