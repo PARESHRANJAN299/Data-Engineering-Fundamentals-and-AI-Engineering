@@ -131,3 +131,141 @@ If the job restarts, Spark reads the checkpoint, sees it already consumed up to 
 ---
 
 > **Remember:** Checkpointing = *save progress so you can resume, not restart.* It turns a crash from "lose all work" into "continue from the last safe point."
+
+---
+
+# Dead-Letter Queue (DLQ)
+
+A **Dead-Letter Queue (DLQ)** is a separate place where a pipeline sends the records it **could not process** (bad or invalid data), so that the **good records keep flowing** and nothing is silently lost.
+
+Instead of crashing the whole pipeline because of a few bad rows, you route the bad rows aside for later inspection, and let the valid rows continue to the target.
+
+It is widely used in:
+
+- Apache Kafka (dead-letter topics)
+- AWS SQS / SNS (built-in DLQ)
+- Azure Service Bus / Event Hubs
+- Spark / Databricks (bad-records path, quarantine tables)
+- Any streaming or batch pipeline handling messy real-world data
+
+---
+
+## 1. The problem it solves
+
+Imagine a pipeline processing **10,000,000** records. **10** of them are malformed (bad JSON, missing a required field, wrong type).
+
+**Without a DLQ:**
+- The whole job fails on the first bad record, OR
+- You silently drop the bad records and never know they were lost.
+
+**With a DLQ:**
+- The **9,999,990 valid records** go to the target normally.
+- The **10 invalid records** go to the Dead-Letter Queue.
+- The pipeline keeps running, and the bad records are saved so you can inspect and fix them later.
+
+```mermaid
+flowchart LR
+    E[Events<br/>10,000,000 records] --> P[Process / validate]
+    P -->|valid: 9,999,990| T[(Target)]
+    P -->|invalid: 10| DLQ[[Dead-Letter Queue]]
+    DLQ --> FIX[Inspect, fix, reprocess later]
+```
+
+---
+
+## 2. Real-world Data Engineering scenario
+
+You ingest JSON events from Kafka into a Delta table. Most events are well-formed, but a few arrive with a missing `customer_id` or broken JSON.
+
+```
+Kafka topic (events)
+      │
+      ▼
+Validate / parse  ──►  bad records ──►  Dead-Letter topic / quarantine table
+      │
+      ▼ (good records)
+Delta table (silver.events)
+```
+
+Later, a data engineer looks at the DLQ, sees the 10 bad records, fixes the upstream issue (or the records), and **reprocesses only those 10** — without re-running the whole 10-million-record job.
+
+---
+
+## 3. Example — routing bad records in Spark
+
+**Option A: Auto Loader / file read with a bad-records path**
+
+```python
+df = (spark.read
+    .option("badRecordsPath", "/mnt/dlq/events")   # malformed rows go here
+    .json("/mnt/raw/events"))
+```
+
+**Option B: Explicit validation + quarantine table**
+
+```python
+from pyspark.sql import functions as F
+
+parsed = raw.withColumn("is_valid", F.col("customer_id").isNotNull())
+
+valid   = parsed.filter("is_valid")
+invalid = parsed.filter("NOT is_valid")
+
+valid.write.format("delta").mode("append").saveAsTable("silver.events")
+invalid.write.format("delta").mode("append").saveAsTable("silver.events_dlq")  # the DLQ
+```
+
+The valid rows load normally; the invalid rows land in a **quarantine (DLQ) table** with enough context to debug them.
+
+---
+
+## 4. What a good DLQ stores
+
+A DLQ record should keep enough to debug and reprocess:
+
+| Field | Why |
+|---|---|
+| The original raw record | So you can see exactly what came in |
+| The error / reason | Why it failed (e.g. "missing customer_id") |
+| Timestamp | When it failed |
+| Source / offset | Where it came from, to reprocess precisely |
+
+---
+
+## 5. Where Data Engineers use it
+
+| Scenario | How DLQ helps |
+|---|---|
+| Kafka streaming | Bad messages → dead-letter topic, main flow continues |
+| AWS SQS / SNS | Messages that fail N times move to a DLQ automatically |
+| Spark / Databricks | `badRecordsPath` or a quarantine Delta table |
+| API ingestion | Responses that fail validation are parked for review |
+| Batch ETL | Rejected rows written to a reject/quarantine table |
+
+---
+
+## 6. DLQ vs Retry — they solve different failures
+
+| | Retry / Backoff | Dead-Letter Queue |
+|---|---|---|
+| For | **Transient** failures (network, rate limit) | **Permanent** failures (bad data) |
+| Action | Try again later | Set aside, keep processing the rest |
+| Goal | Succeed once the system recovers | Don't lose bad data, don't block good data |
+
+> **Key point:** Retry handles failures that may fix themselves. A DLQ handles failures that **won't** fix themselves on retry (like malformed data) — it isolates them instead of losing them or crashing the pipeline.
+
+---
+
+## 7. Interview question
+
+**Q: What is a Dead-Letter Queue and why is it important?**
+
+> "A Dead-Letter Queue is a separate destination for records a pipeline can't process — usually bad or invalid data. Instead of failing the whole job or silently dropping those records, I route them to a DLQ or quarantine table with the raw record and the error reason. The valid records continue to the target, and the bad ones are preserved so I can inspect, fix, and reprocess just those. It keeps the pipeline resilient and makes data loss visible instead of silent."
+
+**Q: How is a DLQ different from retrying?**
+
+> "Retry with backoff is for transient failures that might succeed later, like a network blip. A DLQ is for permanent failures like malformed data — retrying those would just fail again. So I retry transient errors, and send genuinely bad records to the DLQ."
+
+---
+
+> **Remember:** A DLQ = *a safe side-channel for bad records.* Good data keeps flowing, bad data is isolated (not lost, not blocking), and you fix it on your own time.
