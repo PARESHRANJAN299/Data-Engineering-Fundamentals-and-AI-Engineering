@@ -118,7 +118,7 @@ If the job restarts, Spark reads the checkpoint, sees it already consumed up to 
 
 ---
 
-## 6. Interview question
+## 6. Interview question (Checkpointing)
 
 **Q: What is checkpointing, and why is it important in streaming pipelines?**
 
@@ -219,7 +219,40 @@ The valid rows load normally; the invalid rows land in a **quarantine (DLQ) tabl
 
 ---
 
-## 4. What a good DLQ stores
+## 4. Common question: Is a DLQ a database or a storage?
+
+This is a question almost everyone asks when they first learn about DLQs. Short answer:
+
+- ✅ A DLQ **is a storage location for bad records** — a separate place where rejected data is kept.
+- ✅ It can be a **table, a queue, a topic, or a folder** — it depends on the platform.
+- ✅ In **Databricks / Spark** (the most common data-engineering setup), it is usually just a **separate Delta table** (often called a *quarantine table*).
+
+"DLQ" is a **concept**, not one fixed technology. The word *queue* comes from messaging systems (Kafka, SQS) where it genuinely is a queue — but in a data pipeline it does not have to be a literal queue. What the DLQ *physically* is depends on where you run it:
+
+| Platform | What the DLQ actually is |
+|---|---|
+| Apache Kafka | A separate **topic** (a dead-letter topic) |
+| AWS SQS / SNS | A separate **queue** (built-in DLQ) |
+| Azure Service Bus | A built-in **dead-letter sub-queue** |
+| Spark / Databricks | A separate **Delta table** or a **folder** in cloud storage |
+| Batch ETL | A **quarantine table** or a **reject file** |
+
+> **In your world (Databricks/Spark):** the DLQ is simply **another Delta table** that holds the bad rows alongside the error reason — for example `silver.events` for good records and `silver.events_dlq` for the rejected ones. Same as any normal table; it's just used for bad data.
+
+```mermaid
+flowchart LR
+    DLQ["DLQ — the concept<br/>(a side-store for bad records)"]
+    DLQ --> K[Kafka: dead-letter topic]
+    DLQ --> Q[AWS SQS: a queue]
+    DLQ --> T["Spark / Databricks: a Delta table"]
+    DLQ --> F[Batch ETL: a reject file / folder]
+```
+
+> **One line to remember:** A DLQ is a *separate storage* for bad records. In messaging systems it's a queue/topic; in data pipelines like Databricks, it's usually just **another table** (a quarantine table).
+
+---
+
+## 5. What a good DLQ stores
 
 A DLQ record should keep enough to debug and reprocess:
 
@@ -232,7 +265,7 @@ A DLQ record should keep enough to debug and reprocess:
 
 ---
 
-## 5. Where Data Engineers use it
+## 6. Where Data Engineers use it
 
 | Scenario | How DLQ helps |
 |---|---|
@@ -244,7 +277,7 @@ A DLQ record should keep enough to debug and reprocess:
 
 ---
 
-## 6. DLQ vs Retry — they solve different failures
+## 7. DLQ vs Retry — they solve different failures
 
 | | Retry / Backoff | Dead-Letter Queue |
 |---|---|---|
@@ -256,7 +289,7 @@ A DLQ record should keep enough to debug and reprocess:
 
 ---
 
-## 7. Interview question
+## 8. Interview question
 
 **Q: What is a Dead-Letter Queue and why is it important?**
 
