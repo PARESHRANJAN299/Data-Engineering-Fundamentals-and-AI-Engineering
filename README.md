@@ -14,6 +14,12 @@ New concepts are added regularly, organised one folder per day (`YYYY-MM-DD`).
 
 ---
 
+## Interview glossary
+
+**[40 Data Engineering Terms You MUST Know](./40-Data-Engineering-Terms/)** — a growing master glossary, updated continuously. Quick one-line definitions linking to the detailed daily write-ups.
+
+---
+
 ## Index
 
 | Date | Topics |
