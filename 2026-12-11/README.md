@@ -212,3 +212,104 @@ You need **both**: the alarm *and* the diagnosis.
 ---
 
 > **Remember:** Monitoring = *did it fail?* (the alarm). Observability = *why, what's affected, is the data trustworthy?* (the diagnosis). You need both.
+
+---
+
+# Data Contracts
+
+A **Data Contract** is an **agreement between the team that produces data (upstream) and the teams that consume it (downstream)** about the **shape and rules of the data** — the schema, the types, the meaning of each field, and delivery promises.
+
+It's like an API contract, but for data. It stops the classic problem where an upstream team quietly changes a column and **silently breaks every downstream pipeline.**
+
+---
+
+## 1. The problem it solves
+
+```
+Data Producer (upstream team)  →  Data Consumer (downstream team)
+```
+
+The downstream team builds pipelines and dashboards assuming the data looks a certain way. Then one day the upstream team renames `name` → `full_name`, or changes a type.
+
+**Without a contract:** the downstream pipeline **breaks silently** — dashboards go blank or show wrong numbers, and nobody knows why until a user complains.
+
+**With a contract:** the change **violates the contract and is detected immediately** — before it reaches production and breaks anything.
+
+```mermaid
+flowchart LR
+    P[Data Producer<br/>upstream team] -->|must follow| C[[Data Contract<br/>schema + types + meaning + SLA]]
+    C --> K[Data Consumer<br/>downstream team]
+    P -.renames name → full_name.-> X[Contract violated<br/>→ change detected early]
+```
+
+---
+
+## 2. What a Data Contract contains
+
+| Part | Example |
+|---|---|
+| **Schema** | columns: `id`, `name`, `amount` |
+| **Types** | `id` INT, `name` STRING, `amount` DECIMAL |
+| **Field meaning** | `id` = unique order id, `name` = customer name, `amount` = order amount |
+| **SLA (delivery promise)** | "delivered daily by 6 AM" |
+| **Quality rules** | `id` is unique and not null, `amount >= 0` |
+
+> The contract makes the data's shape and promises **explicit and agreed** — not assumed.
+
+---
+
+## 3. Why it matters
+
+```
+Upstream renames  name → full_name
+
+Without a contract:  downstream pipeline expecting "name" breaks silently ❌
+With a contract:     the rename violates the agreed schema → caught in CI /
+                     validation BEFORE it breaks production ✅
+```
+
+A data contract turns a **silent production break** into an **early, visible, fixable alert.**
+
+---
+
+## 4. How it works in practice
+
+- The contract is written down (often as YAML / JSON / a schema registry entry).
+- It is **version-controlled** and **checked automatically** — if a producer's change breaks the contract, CI fails or an alert fires.
+- Both teams agree before any breaking change ships, so downstream has time to adapt.
+
+```yaml
+# a simplified data contract
+dataset: orders
+schema:
+  - name: id      ; type: int     ; unique: true ; nullable: false ; desc: Unique order id
+  - name: name    ; type: string  ; nullable: false ; desc: Customer name
+  - name: amount  ; type: decimal ; min: 0 ; desc: Order amount
+sla:
+  freshness: "daily by 06:00"
+```
+
+---
+
+## 5. How it connects to earlier concepts
+
+| Contract element | Related concept |
+|---|---|
+| Schema + types agreed | Prevents the **schema-drift** that breaks joins |
+| Quality rules (not null, range) | **Data Validation** |
+| SLA / freshness promise | **Observability** (freshness signal) |
+| Catching breaking changes early | Stops silent failures **Monitoring/Observability** would otherwise have to catch late |
+
+> A data contract is **prevention**: it stops bad/breaking data at the boundary between teams, before it ever enters your pipeline.
+
+---
+
+## 6. Interview question
+
+**Q: What is a data contract and why is it useful?**
+
+> "A data contract is a formal agreement between the upstream team that produces data and the downstream teams that consume it. It defines the schema, types, the meaning of each field, quality rules, and an SLA for delivery. Its main value is preventing silent breakages — if the producer changes a column, like renaming `name` to `full_name`, it violates the contract and is caught automatically before it breaks downstream pipelines. It's like an API contract, but for data, and it makes the boundary between teams reliable."
+
+---
+
+> **Remember:** A Data Contract = *an agreed promise about the data's schema, types, meaning, and delivery* between producer and consumer. It catches breaking changes early, instead of letting them silently break downstream pipelines.
