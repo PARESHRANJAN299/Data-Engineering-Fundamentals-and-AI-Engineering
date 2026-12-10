@@ -64,14 +64,28 @@ A growing, interview-focused glossary of core Data Engineering terms — each wi
 
 ---
 
-## Category 5 — (to be added)
+## Category 5 — Data Modeling
+
+| # | Term | One-line definition |
+|---|------|---------------------|
+| 23 | **Data Modeling** ✅ | The blueprint of your data — how tables are structured and related for fast, reliable analytics. |
+| 24 | **Fact table** ✅ | The central table of measurements/events (orders, sales) — numbers + foreign keys. |
+| 25 | **Dimension table** ✅ | Descriptive context (customer, product, date) — the "who/what/when/where". |
+| 26 | **Star schema** ✅ | One fact table surrounded by dimension tables; denormalized for fast analytics. |
+| 27 | **Primary Key / Foreign Key** ✅ | PK uniquely identifies a row; FK links a fact row to its dimension. |
+
+*Detailed write-up: [2026-12-11](../2026-12-11/)*
+
+---
+
+## Category 6 — (to be added)
 
 Remaining terms will be added here as they're covered. Likely topics still to come:
 
 - Partitioning · Bucketing · Z-Ordering / Liquid Clustering
 - Medallion architecture (Bronze / Silver / Gold)
 - SCD Type 1 / Type 2 (slowly changing dimensions)
-- Fact vs Dimension tables · Star / Snowflake schema
+- Snowflake schema · Normalization (3NF) vs denormalization
 - Data Lake · Data Warehouse · Data Lakehouse
 - OLTP vs OLAP · Columnar storage · Parquet / Delta
 - Orchestration (Airflow / Workflows) · DAG

@@ -313,3 +313,99 @@ sla:
 ---
 
 > **Remember:** A Data Contract = *an agreed promise about the data's schema, types, meaning, and delivery* between producer and consumer. It catches breaking changes early, instead of letting them silently break downstream pipelines.
+
+---
+
+# Data Modeling Fundamentals
+
+**Data Modeling** is the **blueprint of your data** — how you organize tables and the relationships between them so the data is well-structured, connected, and **optimized for analytics**.
+
+A good model makes queries fast, clear, and reliable. A bad model makes everything slow and confusing.
+
+The most common analytics model is the **star schema**: one central **fact** table surrounded by **dimension** tables.
+
+---
+
+## 1. Fact vs Dimension tables
+
+| | Fact table | Dimension table |
+|---|---|---|
+| Holds | **Measurements / events** (what happened) | **Descriptive context** (who/what/when/where) |
+| Examples | orders, sales, clicks | customer, product, date |
+| Columns | numbers + foreign keys | attributes (name, category, country) |
+| Size | usually **large** (many rows) | usually **smaller** |
+| Changes | grows constantly (new events) | changes slowly |
+
+**Example (from the diagram):**
+
+```
+FACT: ORDERS                    DIMENSIONS
+  order_id (PK)                   CUSTOMER (customer_id, name, email, country, signup_date)
+  customer_id (FK) ───────────►   PRODUCT  (product_id, product_name, category, brand)
+  product_id  (FK) ───────────►   DATE     (date_id, date, day, month, year, week)
+  order_date_id (FK) ─────────►
+  quantity        (measure)
+  amount          (measure)
+```
+
+The fact table stores the **numbers** (quantity, amount) plus **foreign keys** pointing to the dimensions. The dimensions store the **descriptions.**
+
+---
+
+## 2. The star schema
+
+```mermaid
+flowchart TD
+    C[DIM: Customer] --> F[FACT: Orders]
+    D[DIM: Date] --> F
+    P[DIM: Product] --> F
+```
+
+It's called a **star** because the fact table sits in the center and the dimensions fan out around it like points of a star. This shape is **optimized for analytics** — easy to join, easy to aggregate ("total amount by product category per month").
+
+---
+
+## 3. Keys that hold it together
+
+| Key | Meaning |
+|---|---|
+| **Primary Key (PK)** | Uniquely identifies a row (e.g. `order_id` in the fact, `customer_id` in the customer dim) |
+| **Foreign Key (FK)** | Points to a row in another table (e.g. `customer_id (FK)` in the fact → `customer_id` in the customer dim) |
+
+> Foreign keys are what **connect** the fact to its dimensions — the lines in the star diagram.
+
+---
+
+## 4. Normalization vs denormalization (a key nuance)
+
+| | Normalized | Denormalized |
+|---|---|---|
+| Idea | Split data into many small tables, no repetition | Combine data, allow some repetition |
+| Good for | **Transactions (OLTP)** — writes, no duplication | **Analytics (OLAP)** — fast reads/joins |
+| Trade-off | Less storage, more joins | More storage, fewer joins, faster queries |
+
+> **Important nuance, worth knowing for interviews:** a **star schema is deliberately *denormalized*** for analytics — dimensions keep descriptive fields together so queries need fewer joins and run faster. Fully normalized models (3NF) are great for *transactional* systems, but analytics favors the simpler star shape. So "good modeling" doesn't always mean "maximum normalization" — it means the *right* structure for the job.
+
+---
+
+## 5. Why it matters
+
+```
+Well-structured  →  queries are simple and fast
+Related (keys)   →  tables connect cleanly, no guessing
+Optimized for analytics  →  aggregations ("sales by region by month") are easy
+```
+
+A good data model is the foundation everything else sits on — bad modeling makes every downstream query and pipeline harder.
+
+---
+
+## 6. Interview question
+
+**Q: What is a star schema, and what's the difference between a fact and a dimension table?**
+
+> "A star schema has a central fact table surrounded by dimension tables. The fact table holds measurements and events — like orders with quantity and amount — plus foreign keys. The dimension tables hold descriptive context — customer, product, date. It's called a star because dimensions fan out around the fact. It's denormalized on purpose, so analytical queries need fewer joins and run faster. Facts are large and grow constantly; dimensions are smaller and change slowly."
+
+---
+
+> **Remember:** Data modeling = *the blueprint of your data.* The star schema = one central **fact** (measurements + foreign keys) surrounded by **dimensions** (descriptions). It's denormalized for fast analytics — the right structure for the job, not maximum normalization.
