@@ -537,3 +537,157 @@ save_watermark(new_wm)              # used by the next run
 ---
 
 > **Remember:** An incremental-load watermark (high-water mark) = *a saved bookmark of the last point loaded.* Each run reads it, loads only newer rows, and saves the new maximum — so you process only new data, not everything, every time.
+
+---
+
+# Data Validation — "Is the data well-formed?"
+
+**Data Validation** checks that each record follows the rules it is *supposed* to follow — before it is trusted or loaded downstream. It asks: **is this data well-formed?**
+
+It catches problems *inside* the data itself: missing values, duplicate keys, impossible numbers, bad dates.
+
+---
+
+## 1. Example of bad data
+
+| id | amount | order_date |
+|----|--------|------------|
+| 1 | 100 | 2024-01-01 |
+| 2 | **NULL** ❌ | 2024-01-02 |
+| **2** ❌ | 200 | 2024-01-03 |
+| 4 | **-50** ❌ | 2024-01-04 |
+| 5 | 300 | 2024-01-05 |
+
+Problems in this table:
+- `amount` is **NULL** for id 2 — a missing value that shouldn't be missing.
+- `id = 2` appears **twice** — the primary key is not unique.
+- `amount = -50` — a negative amount, outside the expected range.
+
+---
+
+## 2. Common validation checks
+
+| Check | Question it answers | Example rule |
+|---|---|---|
+| **No unexpected NULLs** | Are required fields filled? | `amount IS NOT NULL` |
+| **Primary key is unique** | Is each record unique? | `COUNT(*) = COUNT(DISTINCT id)` |
+| **Values in expected range** | Are numbers sensible? | `amount >= 0` |
+| **Valid dates / formats** | Are dates and types correct? | `order_date` is a real date |
+| **Allowed values (enums)** | Is the value from a known set? | `status IN ('new','paid','shipped')` |
+
+---
+
+## 3. Example — validation in Spark / SQL
+
+```python
+from pyspark.sql import functions as F
+
+checked = df.withColumn(
+    "is_valid",
+    F.col("amount").isNotNull() &        # no unexpected NULLs
+    (F.col("amount") >= 0) &             # values in range
+    F.col("order_date").isNotNull()
+)
+
+valid   = checked.filter("is_valid")
+invalid = checked.filter("NOT is_valid")   # send these to a DLQ / quarantine table
+```
+
+In Databricks, **Delta Live Tables expectations** do this declaratively:
+
+```python
+@dlt.expect_or_drop("valid_amount", "amount IS NOT NULL AND amount >= 0")
+```
+
+> Validation pairs naturally with a **Dead-Letter Queue**: records that fail validation are routed to a quarantine table instead of silently entering the main table.
+
+---
+
+## 4. Interview question
+
+**Q: What is data validation and what do you check?**
+
+> "Data validation checks that records are well-formed before they're trusted. I check for unexpected NULLs in required fields, uniqueness of the primary key, values being in a sensible range (like amount ≥ 0), valid date formats, and allowed enum values. In Databricks I use Delta Live Tables expectations, and I route failing records to a quarantine table so bad data doesn't enter the main table."
+
+---
+
+> **Remember:** Validation = *is each record well-formed?* It checks the data against its rules (NULLs, uniqueness, ranges, formats) and quarantines what fails.
+
+---
+
+# Data Reconciliation — "Does the data match reality?"
+
+**Data Reconciliation** checks that the data that *ended up* in the target matches what *should* be there — usually by comparing the **source** and the **target**. It asks: **does the data match reality?**
+
+While validation looks *inside* each record, reconciliation compares **totals between systems** to catch missing, dropped, or duplicated data across the whole pipeline.
+
+---
+
+## 1. The idea
+
+```mermaid
+flowchart LR
+    S[(Source<br/>1,000,000 orders)] --> P[Pipeline] --> W[(Warehouse<br/>1,000,000 orders)]
+    P --> C{Counts match?}
+    C -->|yes ✅| OK[Reconciled — trustworthy]
+    C -->|no ❌| BAD[Investigate: rows lost or duplicated]
+```
+
+If the source has **1,000,000 orders** and the warehouse also has **1,000,000 orders**, the counts **match** → the load is reconciled. If the warehouse had 999,990, you'd know **10 rows were lost** and could investigate.
+
+---
+
+## 2. What reconciliation compares
+
+| Check | Example |
+|---|---|
+| **Row counts** | source rows = target rows |
+| **Sum / total of a measure** | `SUM(amount)` in source = `SUM(amount)` in target |
+| **Distinct key counts** | distinct order_ids match |
+| **Per-group counts** | counts per day/region match on both sides |
+
+---
+
+## 3. Example — a reconciliation check
+
+```sql
+-- compare row counts between source and target
+SELECT
+  (SELECT COUNT(*) FROM source.orders)    AS source_count,
+  (SELECT COUNT(*) FROM warehouse.orders) AS target_count,
+  (SELECT COUNT(*) FROM source.orders)
+   - (SELECT COUNT(*) FROM warehouse.orders) AS difference;
+-- difference = 0  →  reconciled ✅
+```
+
+A stronger check also compares a **sum** (so you catch wrong *values*, not just wrong *counts*):
+
+```sql
+SELECT SUM(amount) FROM source.orders;      -- should equal
+SELECT SUM(amount) FROM warehouse.orders;   -- this
+```
+
+---
+
+## 4. Validation vs Reconciliation (they're different!)
+
+| | Data Validation | Data Reconciliation |
+|---|---|---|
+| Question | Is each record **well-formed**? | Does the data **match reality / the source**? |
+| Looks at | *Inside* each record (NULLs, ranges, keys) | *Totals across systems* (counts, sums) |
+| Catches | Bad/malformed individual rows | Lost, dropped, or duplicated rows across the pipeline |
+| Example | `amount` is NULL or negative | source has 1M rows but target has 999,990 |
+
+> **Key point:** Validation checks *each record is correct*; reconciliation checks *nothing was lost or duplicated between systems*. You need **both** to trust your data.
+
+---
+
+## 5. Interview question
+
+**Q: How do you make sure a pipeline didn't lose or duplicate data?**
+
+> "I reconcile the source and target — compare row counts and the sum of a key measure on both sides. If the source has 1,000,000 orders and a total amount of X, the target should have the same count and the same total. If they differ, I know rows were dropped or duplicated and I investigate. This is separate from validation: validation checks each record is well-formed, reconciliation checks the whole load matches the source."
+
+---
+
+> **Remember:** Reconciliation = *does the output match the source?* Compare counts and totals between systems to prove nothing was lost or duplicated. Validation checks records *inside*; reconciliation checks totals *across* systems.
