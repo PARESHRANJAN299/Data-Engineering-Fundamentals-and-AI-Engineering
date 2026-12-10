@@ -423,3 +423,117 @@ agg = (events
 ---
 
 > **Remember:** A watermark = *the pipeline's event-time progress marker + its patience for late data.* It makes streaming results correct even when events arrive out of order — by waiting a bounded amount of time, then moving on.
+
+---
+
+# Watermark for Incremental Loading (High-Water Mark)
+
+> **Note:** The word *watermark* has **two meanings** in data engineering. The section above is the **streaming watermark** (handling late data in event-time windows). This section is the **incremental-load watermark** (also called a **high-water mark**) — a saved marker used to load only **new** data on each run. Same core idea (a saved progress marker), used in two different ways.
+
+A **high-water mark** is a value the pipeline **saves after each run** to remember *how far it has loaded*. On the next run, it loads only the rows **newer than that saved value** — so it never reloads old data.
+
+The marker is usually a **timestamp** (like `updated_at`) or an **increasing ID**.
+
+---
+
+## 1. How it works
+
+```
+Run 1: load all data up to 10:10   →  SAVE watermark = 10:10
+Run 2: load only WHERE timestamp > 10:10  →  only NEW data   →  SAVE watermark = 10:25
+Run 3: load only WHERE timestamp > 10:25  →  only NEW data   →  SAVE watermark = 10:40
+... and so on
+```
+
+Each run:
+1. Reads the **last saved watermark**.
+2. Loads only rows **newer** than it.
+3. Saves the **new maximum** as the watermark for next time.
+
+```mermaid
+flowchart LR
+    A[(Last watermark<br/>e.g. 10:10)] --> B[Load rows WHERE ts &gt; 10:10]
+    B --> C[(Target table)]
+    B --> D[New max ts = 10:25]
+    D --> E[(Save watermark = 10:25)]
+    E -.next run.-> A
+```
+
+> This is exactly how **incremental loading** works — the watermark is the "bookmark" that tells each run where to continue from.
+
+---
+
+## 2. Real-world scenario
+
+You load new/updated customer records from a source table into your warehouse every hour. The source has an `updated_at` column.
+
+- The first run loads everything and saves the latest `updated_at` it saw (say `2026-12-10 10:10`).
+- Every later run loads only `WHERE updated_at > <last watermark>` — just the rows that changed since then.
+- This avoids reloading millions of unchanged rows every hour → faster and cheaper.
+
+---
+
+## 3. Example — SQL / PySpark
+
+**SQL idea**
+
+```sql
+-- load only new/updated rows since the last saved watermark
+SELECT *
+FROM   source_customers
+WHERE  updated_at > '2026-12-10 10:10:00';   -- the last high-water mark
+```
+
+**PySpark idea**
+
+```python
+# 1. read the last saved watermark (from a control table / file)
+last_wm = get_last_watermark()      # e.g. "2026-12-10 10:10:00"
+
+# 2. load only newer rows
+new_rows = (spark.read.table("source_customers")
+            .filter(F.col("updated_at") > F.lit(last_wm)))
+
+# 3. write them, then save the new max as the next watermark
+new_rows.write.format("delta").mode("append").saveAsTable("silver.customers")
+new_wm = new_rows.agg(F.max("updated_at")).collect()[0][0]
+save_watermark(new_wm)              # used by the next run
+```
+
+> In practice, pair this with a **MERGE** (upsert) instead of plain append, so a row that gets updated again is updated — not duplicated. That makes the incremental load **idempotent**.
+
+---
+
+## 4. Things to watch out for
+
+| Pitfall | Fix |
+|---|---|
+| `>` vs `>=` on the boundary | Use `>` with a reliable max, or dedup/MERGE, to avoid missing or duplicating boundary rows |
+| Late-updated rows with an *old* timestamp | A pure high-water mark can miss them — this is where CDC or a small overlap window helps |
+| Clock/timezone mismatches between source and pipeline | Standardize on one timezone (UTC) for the watermark column |
+| No reliable `updated_at` or ID | You may need full reload, CDC, or a hash-comparison instead |
+
+---
+
+## 5. Streaming watermark vs incremental-load watermark
+
+| | Streaming watermark | Incremental-load (high-water mark) |
+|---|---|---|
+| Where | Spark/Flink **streaming** | **Batch** incremental loads |
+| Purpose | Handle **late data** in event-time windows | Load only **new rows** since last run |
+| The value | An event-time threshold ("wait 15 min for late data") | A saved max timestamp / ID ("load WHERE ts > X") |
+| Saved by | Checkpoint (streaming state) | A control table / file |
+
+> Both are "a saved marker of how far I've progressed" — just applied to two different problems.
+
+---
+
+## 6. Interview question
+
+**Q: How do you load data incrementally?**
+
+> "I use a high-water mark — I save the maximum `updated_at` (or an increasing ID) after each run. On the next run I load only rows where `updated_at` is greater than that saved value, so I never reload unchanged data. I write with a MERGE on the business key so updates don't create duplicates, which makes the load idempotent. If rows can be updated with an older timestamp, a pure high-water mark can miss them, so for that case I'd use CDC or a small overlap window with dedup."
+
+---
+
+> **Remember:** An incremental-load watermark (high-water mark) = *a saved bookmark of the last point loaded.* Each run reads it, loads only newer rows, and saves the new maximum — so you process only new data, not everything, every time.

@@ -19,7 +19,7 @@ New concepts are added regularly, organised one folder per day (`YYYY-MM-DD`).
 | Date | Topics |
 |------|--------|
 | [2026-12-09](./2026-12-09/) | CDC vs Incremental Load · CDC tools (CDF / Debezium / DMS) · Push vs Pull ingestion · Batch vs Micro-batch vs Stream · Idempotency · Retry with Exponential Backoff |
-| [2026-12-10](./2026-12-10/) | Checkpointing (resume from last saved point) · Dead-Letter Queue (DLQ) · Watermark & Late-Arriving Data |
+| [2026-12-10](./2026-12-10/) | Checkpointing (resume from last saved point) · Dead-Letter Queue (DLQ) · Watermark & Late-Arriving Data · Watermark for Incremental Loading (high-water mark) |
 
 ---
 
