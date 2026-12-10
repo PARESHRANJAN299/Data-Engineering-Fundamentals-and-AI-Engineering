@@ -302,3 +302,124 @@ A DLQ record should keep enough to debug and reprocess:
 ---
 
 > **Remember:** A DLQ = *a safe side-channel for bad records.* Good data keeps flowing, bad data is isolated (not lost, not blocking), and you fix it on your own time.
+
+---
+
+# Watermark & Late-Arriving Data
+
+A **watermark** is a marker that tells a streaming pipeline **how far in event-time it has made progress**, and **how long to wait for late data** before considering a time window "closed."
+
+It answers a hard question in streaming: *data doesn't always arrive in order.* An event that happened at 10:08 might reach the pipeline at 10:12 (a **late arrival**) — because of network delays, retries, or a slow device. The watermark decides how much lateness to tolerate.
+
+Used heavily in:
+
+- Spark Structured Streaming (`withWatermark`)
+- Apache Flink (event-time watermarks)
+- Kafka Streams
+- Any event-time streaming or windowed aggregation
+
+---
+
+## 1. Event time vs processing time
+
+| Term | Meaning |
+|---|---|
+| **Event time** | When the event actually *happened* (e.g. a sensor reading at 10:08) |
+| **Processing time** | When the pipeline actually *received / processed* it (e.g. 10:12) |
+
+Late data = event time is older than when it arrived. A watermark works on **event time**, so results are correct even when data arrives out of order.
+
+---
+
+## 2. The problem it solves
+
+Imagine 5-minute windows. **Run 1** processes events up to **10:10** and records a **watermark = 10:10** (its progress marker).
+
+Then an event that happened at **10:08** arrives *late* at **10:12** — after Run 1 already finished.
+
+**Without a watermark / late handling:**
+- The late 10:08 event is either dropped (lost) or forces you to recompute everything.
+
+**With a watermark + small overlap:**
+- The pipeline knows its last watermark was 10:10.
+- **Run 2** re-reads a small overlapping window (say the last 15 minutes), picks up the late 10:08 event, and **deduplicates** so already-processed events aren't double-counted.
+- Late data is included, nothing is lost, nothing is duplicated.
+
+```mermaid
+flowchart LR
+    subgraph RUN1["Run 1"]
+      A[Process events up to 10:10] --> W[(Watermark = 10:10)]
+    end
+    W -->|next run resumes from watermark| RUN2
+    subgraph RUN2["Run 2"]
+      B[Re-read last 15 min<br/>incl. late 10:08 event] --> D[Deduplicate] --> T[(Target)]
+    end
+```
+
+> The **watermark** is the progress marker; the **small overlap + dedup** is what safely catches late arrivals without duplicates.
+
+---
+
+## 3. Real-world Data Engineering scenario
+
+You aggregate orders into 5-minute windows. Most orders arrive on time, but some arrive a few minutes late due to retries.
+
+- You set a watermark of **15 minutes**: "wait up to 15 minutes for late events, then close the window."
+- An order with event-time 10:08 that arrives at 10:12 is **still counted** in the 10:05–10:10 window, because it's within the 15-minute watermark.
+- An order that arrives *30 minutes* late is **dropped** (beyond the watermark) — a deliberate trade-off so windows don't stay open forever.
+
+---
+
+## 4. Example — Spark Structured Streaming
+
+```python
+from pyspark.sql import functions as F
+
+agg = (events
+    .withWatermark("event_time", "15 minutes")   # tolerate up to 15 min of lateness
+    .groupBy(F.window("event_time", "5 minutes"))
+    .count())
+```
+
+- `withWatermark("event_time", "15 minutes")` → late events up to 15 minutes are still included; later ones are dropped.
+- The watermark lets Spark know when a window is safe to finalize and when old state can be cleared (so memory doesn't grow forever).
+
+---
+
+## 5. The trade-off: how long to wait?
+
+| Longer watermark (e.g. 30 min) | Shorter watermark (e.g. 2 min) |
+|---|---|
+| Catches more late data | Misses more late data |
+| Higher latency (windows close later) | Lower latency (results sooner) |
+| More state kept in memory | Less memory used |
+
+> **Key point:** The watermark is a *trade-off between completeness and latency.* Wait longer → catch more late data but slower results. Wait less → faster results but some late data is dropped.
+
+---
+
+## 6. How it connects to other reliability ideas
+
+| Concept | Role |
+|---|---|
+| **Watermark** | Tracks event-time progress + how long to wait for late data |
+| **Checkpointing** | Saves the watermark + offsets so a restart resumes correctly |
+| **Idempotency / dedup** | Ensures re-reading an overlap doesn't create duplicates |
+
+> These work together: the **watermark** decides what's "late," the **overlap re-read** catches it, **dedup/idempotency** avoids duplicates, and **checkpointing** remembers the watermark across restarts.
+
+---
+
+## 7. Interview question
+
+**Q: What is a watermark in streaming, and why do we need it?**
+
+> "A watermark tracks how far a streaming job has progressed in event-time and how long it will wait for late-arriving data before finalizing a window. Data doesn't always arrive in order — an event from 10:08 might arrive at 10:12. With a watermark of, say, 15 minutes, that late event is still included in the right window. It also lets the engine clear old state so memory doesn't grow forever. It's a trade-off: a longer watermark catches more late data but adds latency."
+
+**Q: What happens to data that arrives later than the watermark?**
+
+> "It's dropped by default — that's the deliberate trade-off. The watermark has to close windows at some point, otherwise state would grow forever. If late data really matters, you widen the watermark or handle very-late records separately, for example by routing them to a side table for a later correction run."
+
+---
+
+> **Remember:** A watermark = *the pipeline's event-time progress marker + its patience for late data.* It makes streaming results correct even when events arrive out of order — by waiting a bounded amount of time, then moving on.
