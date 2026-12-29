@@ -16,16 +16,18 @@ We use **SAT Bank** (a fictional bank) as the running business example throughou
 
 The original six topics were expanded into **ten core topics** to cover the depth expected of an experienced engineer. Current focus: **data generation only**.
 
-### Mastery tracker — 0/10 completed
+### Mastery tracker — 2/10 topics covered (20%)
 
-- [ ] **Topic 1: Business activities and data generation**
+> Measures theoretical coverage, not practical mastery. Full tracker: [LEARNING_TRACKER.md](../LEARNING_TRACKER.md)
+
+- [x] **Topic 1: Business activities and data generation** — completed
   - Why businesses generate data
   - What data represents
   - Entities, events, states and observations
   - Business processes and workflows
   - Business meaning and context
 
-- [ ] **Topic 2: Source systems and their internal architecture**
+- [x] **Topic 2: Source systems and their internal architecture** — theory covered, mastery to confirm
   - What a source system is
   - Data origin vs data producer vs data source
   - System of record and source of truth

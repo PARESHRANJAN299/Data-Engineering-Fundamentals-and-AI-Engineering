@@ -66,11 +66,11 @@ flowchart TD
 4. Why keep a Bronze layer instead of cleaning data on the way in?
 5. Which parts of this flow does the data engineer control, and which not?
 
-## Mastery checklist (Topic 2)
+## Mastery checklist (Topic 2) — theory covered
 
-- [ ] What a source system is
-- [ ] Data origin vs data producer vs data source
-- [ ] System of record and source of truth
-- [ ] Operational systems
-- [ ] Application, API and database interactions
-- [ ] Internal and external source systems
+- [x] What a source system is
+- [x] Data origin vs data producer vs data source
+- [x] System of record and source of truth
+- [x] Operational systems
+- [x] Application, API and database interactions
+- [x] Internal and external source systems
