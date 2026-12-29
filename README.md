@@ -27,7 +27,7 @@ New concepts are added regularly, organised one folder per day (`YYYY-MM-DD`).
 | [2026-12-09](./2026-12-09/) | CDC vs Incremental Load · CDC tools (CDF / Debezium / DMS) · Push vs Pull ingestion · Batch vs Micro-batch vs Stream · Idempotency · Retry with Exponential Backoff |
 | [2026-12-10](./2026-12-10/) | Checkpointing (resume from last saved point) · Dead-Letter Queue (DLQ) · Watermark & Late-Arriving Data · Watermark for Incremental Loading (high-water mark) · Data Validation · Data Reconciliation |
 | [2026-12-11](./2026-12-11/) | Data Deduplication (keep latest record per key) · Monitoring vs Observability · Data Contracts · Data Modeling (fact, dimension, star schema) |
-| [2026-12-29](./2026-12-29/) | Data Engineering Lifecycle · Stage 1 Generation — 10-topic syllabus and mastery tracker (SAT Bank running example) |
+| [2026-12-29](./2026-12-29/) | Data Engineering Lifecycle · Stage 1 Generation — 10-topic syllabus and mastery tracker (SAT Bank running example) · Topic 2 animated deposit-flow architecture |
 
 ---
 

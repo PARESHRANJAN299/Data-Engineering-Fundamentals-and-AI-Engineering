@@ -8,6 +8,8 @@ We use **SAT Bank** (a fictional bank) as the running business example throughou
 
 > This is a customised learning syllabus, not an official chapter-by-chapter reproduction of *Fundamentals of Data Engineering* (Reis & Housley). Some concepts overlap with later lifecycle stages, but here we study them strictly from the **source system's perspective**.
 
+**Topic notes:** [Topic 2 — deposit flow architecture (animated)](./stage-1-topic-2-deposit-architecture.md)
+
 ---
 
 ## Stage 1 — Complete learning syllabus
