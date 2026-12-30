@@ -2,73 +2,55 @@
 
 Progress through the data engineering lifecycle, with SAT Bank (a fictional bank) as the running example.
 
-> The percentages measure **theoretical coverage**, not practical mastery. Topic 2 has been explained in full, but not every subtopic has been individually confirmed yet.
+> The percentages measure **theoretical coverage**, not practical mastery.
 
 ## Overall lifecycle
 
 | # | Stage | Status |
 |---|---|---|
-| 1 | Data Generation | **In progress** |
-| 2 | Data Ingestion | Pending |
+| 1 | Data Generation | **Completed** (revised theoretical scope) |
+| 2 | Data Ingestion | **Next** |
 | 3 | Data Storage | Pending |
 | 4 | Data Transformation | Pending |
 | 5 | Data Serving | Pending |
 
-## Stage 1 — Data Generation
+## Stage 1 — Data Generation: 100% of the revised core scope
 
-**Topic completion: 20% (2 of 10 topics covered)** · Subtopics covered: 11 · Topics remaining: 8
+Core Data Engineering scope covered:
 
-### Topic 1: Business activities and data generation — Completed
+- [x] Business activities and data generation
+- [x] Source systems and internal architecture
+- [x] Types of data sources
+- [x] Data structures and formats
+- [x] Data quality at source
+- [x] Data generation for AI and ML — foundational understanding
 
-- [x] 1.1 Why businesses generate data
-- [x] 1.2 What data represents
-- [x] 1.3 Entities, events, states and observations
-- [x] 1.4 Business processes and workflows
-- [x] 1.5 Business meaning and context
+> This means the **revised theoretical scope** of Data Generation is complete. It is **not** the entire original 10-topic syllabus, and it is not the full AI/ML depth.
 
-Additional fundamentals covered:
-- Entity types, entity instances and attributes
-- Attribute values and unique identifiers
-- Business events vs technical events
-- State and state transitions
-- Observations and measurements
-- Business logic and business rules
-- Business requirements and domain knowledge
+### Original 10-topic syllabus vs. what was covered
 
-### Topic 2: Source systems and their internal architecture — Theory covered
+| # | Original topic | Status |
+|---|---|---|
+| 1 | Business activities and data generation | Covered |
+| 2 | Source systems and their internal architecture | Covered (theory) |
+| 3 | Types of data sources | Covered |
+| 4 | Data structures and formats | Covered |
+| 5 | Operational database fundamentals (OLTP/OLAP, CRUD, ACID, transactions, concurrency, transaction logs, replication) | Not in the revised scope — revisit |
+| 6 | Source system behaviour (mutable vs append-only, updates, deletes, duplicates, snapshots, schema evolution) | Not in the revised scope — revisit |
+| 7 | Time and event semantics (event/processing/ingestion time, ordering, late-arriving data) | Not in the revised scope — revisit |
+| 8 | Data quality at the source | Covered |
+| 9 | Source system reliability, security and risks (production load, rate limits, PII, data contracts) | Not in the revised scope — revisit |
+| 10 | Data generation for AI and ML | Foundational understanding only (features, labels, bias, leakage, causation and feedback loops not yet in depth) |
 
-- [x] 2.1 What is a source system?
-- [x] 2.2 Data origin vs data producer vs data source
-- [x] 2.3 System of Record (SoR) vs Source of Truth (SoT)
-- [x] 2.4 Operational systems
-- [x] 2.5 Application, API and database interactions
-- [x] 2.6 Internal vs external source systems
+### Why topics 5, 6, 7 and 9 are worth revisiting soon
 
-Additional fundamentals covered:
-- How real-world activities become digital data
-- Frontend and backend communication
-- API requests and responses
-- Application business logic
-- Operational database interactions
-- Operational vs analytical systems
-- Data ownership and authority
-- Software engineering vs data engineering responsibilities
+They sit underneath the next stage. Ingestion questions — CDC, incremental loads, idempotency, deduplication, late-arriving data and schema changes — all depend on how source systems behave. They are also common interview themes.
 
-Notes: [Topic 2 — animated deposit-flow architecture](./2026-12-29/stage-1-topic-2-deposit-architecture.md)
+### Topic notes
 
-### Remaining topics — Data Generation
-
-- [ ] **3. Types of data sources** — relational databases, NoSQL, APIs, files, event streams and logs. **← NEXT TOPIC**
-- [ ] **4. Data structures and formats** — structured, semi-structured, unstructured, JSON, CSV, XML, schemas and metadata
-- [ ] **5. Operational database fundamentals** — OLTP, OLAP, CRUD, ACID, transactions, concurrency, transaction logs and replication
-- [ ] **6. Source system behaviour** — mutable data, append-only data, updates, deletes, duplicates, snapshots and schema evolution
-- [ ] **7. Time and event semantics** — event time, processing time, ingestion time, ordering and late-arriving data
-- [ ] **8. Data quality at the source** — accuracy, completeness, consistency, validity, uniqueness and timeliness
-- [ ] **9. Source system reliability, security and risks** — availability, production load, rate limits, PII, access control and data contracts
-- [ ] **10. Data generation for AI and ML** — features, labels, bias, data leakage, correlation, causation and feedback loops
+- [Stage 1 syllabus and methodology](./2026-12-29/README.md)
+- [Topic 2 — animated deposit-flow architecture](./2026-12-29/stage-1-topic-2-deposit-architecture.md)
 
 ## Next
 
-**Topic 3.1 — Relational databases as a data source.**
-
-Full Stage 1 syllabus: [2026-12-29/README.md](./2026-12-29/README.md)
+**Stage 2 — Data Ingestion.**

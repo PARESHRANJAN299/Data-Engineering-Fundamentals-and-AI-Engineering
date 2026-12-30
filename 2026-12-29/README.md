@@ -16,9 +16,9 @@ We use **SAT Bank** (a fictional bank) as the running business example throughou
 
 The original six topics were expanded into **ten core topics** to cover the depth expected of an experienced engineer. Current focus: **data generation only**.
 
-### Mastery tracker — 2/10 topics covered (20%)
+### Mastery tracker — Stage 1 revised core scope: 100% covered
 
-> Measures theoretical coverage, not practical mastery. Full tracker: [LEARNING_TRACKER.md](../LEARNING_TRACKER.md)
+> Measures theoretical coverage, not practical mastery. Topics 5, 6, 7 and 9 and the full AI/ML depth of Topic 10 are not in the revised scope yet — see [LEARNING_TRACKER.md](../LEARNING_TRACKER.md).
 
 - [x] **Topic 1: Business activities and data generation** — completed
   - Why businesses generate data
@@ -35,7 +35,7 @@ The original six topics were expanded into **ten core topics** to cover the dept
   - Application, API and database interactions
   - Internal and external source systems
 
-- [ ] **Topic 3: Types of data sources**
+- [x] **Topic 3: Types of data sources** — covered
   - Relational databases
   - NoSQL databases
   - REST and other APIs
@@ -43,7 +43,7 @@ The original six topics were expanded into **ten core topics** to cover the dept
   - Event streams and message queues
   - Application logs and machine-generated data
 
-- [ ] **Topic 4: Data structures and formats**
+- [x] **Topic 4: Data structures and formats** — covered
   - Structured, semi-structured and unstructured data
   - CSV, JSON, XML and binary formats
   - Schema, data types and metadata
@@ -71,7 +71,7 @@ The original six topics were expanded into **ten core topics** to cover the dept
   - Out-of-order events
   - Event ordering
 
-- [ ] **Topic 8: Data quality at the source**
+- [x] **Topic 8: Data quality at the source** — covered
   - Accuracy and completeness
   - Consistency and validity
   - Uniqueness and timeliness
@@ -88,7 +88,7 @@ The original six topics were expanded into **ten core topics** to cover the dept
   - Schema drift and breaking changes
   - Data contracts and ownership
 
-- [ ] **Topic 10: Data generation for AI and machine learning**
+- [x] **Topic 10: Data generation for AI and machine learning** — foundational understanding only
   - Features, labels and observations
   - Data collection bias
   - Sampling and representativeness

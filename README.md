@@ -29,7 +29,7 @@ New concepts are added regularly, organised one folder per day (`YYYY-MM-DD`).
 | [2026-12-11](./2026-12-11/) | Data Deduplication (keep latest record per key) · Monitoring vs Observability · Data Contracts · Data Modeling (fact, dimension, star schema) |
 | [2026-12-29](./2026-12-29/) | Data Engineering Lifecycle · Stage 1 Generation — 10-topic syllabus and mastery tracker (SAT Bank running example) · Topic 2 animated deposit-flow architecture |
 
-**Progress tracker:** [LEARNING_TRACKER.md](./LEARNING_TRACKER.md) — lifecycle stages and topic completion (Stage 1: 2 of 10 topics covered).
+**Progress tracker:** [LEARNING_TRACKER.md](./LEARNING_TRACKER.md) — lifecycle stages and topic completion (Stage 1 Data Generation: revised core scope completed).
 
 ---
 
