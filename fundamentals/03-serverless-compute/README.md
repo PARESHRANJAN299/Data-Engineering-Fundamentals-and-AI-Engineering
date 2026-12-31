@@ -1,6 +1,6 @@
 # 03 — Serverless compute: interactive vs automated
 
-[← 02 — Group-based access management](../02-group-based-access/README.md) · [All fundamentals](../README.md)
+[← 02 — Group-based access management](../02-group-based-access/README.md) · [All fundamentals](../README.md) · Next: [04 — Python libraries →](../04-python-libraries/README.md)
 
 > **Remember this:** *A person starts interactive. A job starts automated.*
 
@@ -170,4 +170,4 @@ Not first. With data this small, power is rarely the problem. Look at startup ti
 
 ---
 
-[← 02 — Group-based access management](../02-group-based-access/README.md) · [All fundamentals](../README.md)
+[← 02 — Group-based access management](../02-group-based-access/README.md) · [All fundamentals](../README.md) · Next: [04 — Python libraries →](../04-python-libraries/README.md)
