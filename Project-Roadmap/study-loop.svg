@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 286" role="img" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<title>The 7-step study loop</title>
+<desc>Seven steps repeated for every concept: revise, identify the problem, design, implement, test failures, optimise, and prepare interview answers. Then the loop starts again with the next concept.</desc>
+<rect width="680" height="286" rx="12" fill="#FFFFFF"/>
+<text x="340" y="24" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#2C2C2C" font-weight="600">How we study every concept</text>
+<text x="158" y="141" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5E5E5E">next concept</text>
+<polyline points="164,84 190,84" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="190,84 184,80 184,88" fill="#878787"/>
+<polyline points="326,84 352,84" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="352,84 346,80 346,88" fill="#878787"/>
+<polyline points="488,84 514,84" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="514,84 508,80 508,88" fill="#878787"/>
+<polyline points="582,116 582,166" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="582,166 578,160 586,160" fill="#878787"/>
+<polyline points="514,198 407,198" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="407,198 413,202 413,194" fill="#878787"/>
+<polyline points="271,198 164,198" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="164,198 170,202 170,194" fill="#878787"/>
+<polyline points="96,166 96,116" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="96,116 100,122 92,122" fill="#878787"/>
+<rect x="28" y="52" width="136" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="28" y="52" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0.45"><animate attributeName="opacity" values="0.45;0" keyTimes="0;0.1429" calcMode="discrete" dur="21s" repeatCount="indefinite"/></rect>
+<text x="96.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C" font-weight="600">1. Revise</text>
+<text x="96.0" y="95" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">What, why, how, when</text>
+<rect x="190" y="52" width="136" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="190" y="52" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.1429;0.2857" calcMode="discrete" dur="21s" repeatCount="indefinite"/></rect>
+<text x="258.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C" font-weight="600">2. Problem</text>
+<text x="258.0" y="95" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">Requirements</text>
+<rect x="352" y="52" width="136" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="352" y="52" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.2857;0.4286" calcMode="discrete" dur="21s" repeatCount="indefinite"/></rect>
+<text x="420.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C" font-weight="600">3. Design</text>
+<text x="420.0" y="95" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">Techniques, tools</text>
+<rect x="514" y="52" width="136" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="514" y="52" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.4286;0.5714" calcMode="discrete" dur="21s" repeatCount="indefinite"/></rect>
+<text x="582.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041" font-weight="600">4. Implement</text>
+<text x="582.0" y="95" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Python, SQL, PySpark</text>
+<rect x="514" y="166" width="136" height="64" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<rect x="514" y="166" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.5714;0.7143" calcMode="discrete" dur="21s" repeatCount="indefinite"/></rect>
+<text x="582.0" y="189" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#712B13" font-weight="600">5. Break it</text>
+<text x="582.0" y="209" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">Failure scenarios</text>
+<rect x="271" y="166" width="136" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="271" y="166" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.7143;0.8571" calcMode="discrete" dur="21s" repeatCount="indefinite"/></rect>
+<text x="339.0" y="189" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041" font-weight="600">6. Optimise</text>
+<text x="339.0" y="209" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Speed, scale, cost</text>
+<rect x="28" y="166" width="136" height="64" rx="8" fill="#EFEFEF" stroke="#5E5E5E"/>
+<rect x="28" y="166" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45" keyTimes="0;0.8571" calcMode="discrete" dur="21s" repeatCount="indefinite"/></rect>
+<text x="96.0" y="189" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" font-weight="600">7. Interview</text>
+<text x="96.0" y="209" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#5E5E5E">In your own English</text>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M164 84 L190 84" keyPoints="0;0;1;1" keyTimes="0;0.0857;0.1429;1" calcMode="linear" dur="21s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.0857;0.1429" calcMode="discrete" dur="21s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M326 84 L352 84" keyPoints="0;0;1;1" keyTimes="0;0.2286;0.2857;1" calcMode="linear" dur="21s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.2286;0.2857" calcMode="discrete" dur="21s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M488 84 L514 84" keyPoints="0;0;1;1" keyTimes="0;0.3714;0.4286;1" calcMode="linear" dur="21s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.3714;0.4286" calcMode="discrete" dur="21s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M582 116 L582 166" keyPoints="0;0;1;1" keyTimes="0;0.5143;0.5714;1" calcMode="linear" dur="21s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5143;0.5714" calcMode="discrete" dur="21s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M514 198 L407 198" keyPoints="0;0;1;1" keyTimes="0;0.6571;0.7143;1" calcMode="linear" dur="21s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.6571;0.7143" calcMode="discrete" dur="21s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M271 198 L164 198" keyPoints="0;0;1;1" keyTimes="0;0.8000;0.8571;1" calcMode="linear" dur="21s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.8000;0.8571" calcMode="discrete" dur="21s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M96 166 L96 116" keyPoints="0;0;1" keyTimes="0;0.9429;1" calcMode="linear" dur="21s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1" keyTimes="0;0.9429" calcMode="discrete" dur="21s" repeatCount="indefinite"/></circle>
+<text x="340" y="264" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="1">Step 1 of 7: Revise the concept: what, why, how and when.<animate attributeName="opacity" values="1;0" keyTimes="0;0.1429" calcMode="discrete" dur="21s" repeatCount="indefinite"/></text>
+<text x="340" y="264" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Step 2 of 7: Identify the business and technical requirements.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.1429;0.2857" calcMode="discrete" dur="21s" repeatCount="indefinite"/></text>
+<text x="340" y="264" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Step 3 of 7: Select appropriate techniques and technologies.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.2857;0.4286" calcMode="discrete" dur="21s" repeatCount="indefinite"/></text>
+<text x="340" y="264" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Step 4 of 7: Implement using Python, SQL or PySpark.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.4286;0.5714" calcMode="discrete" dur="21s" repeatCount="indefinite"/></text>
+<text x="340" y="264" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Step 5 of 7: Test failures: errors, recovery and limitations.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5714;0.7143" calcMode="discrete" dur="21s" repeatCount="indefinite"/></text>
+<text x="340" y="264" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Step 6 of 7: Optimise performance, scalability, reliability and cost.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.7143;0.8571" calcMode="discrete" dur="21s" repeatCount="indefinite"/></text>
+<text x="340" y="264" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Step 7 of 7: Explain the concept and your practical experience.<animate attributeName="opacity" values="0;1" keyTimes="0;0.8571" calcMode="discrete" dur="21s" repeatCount="indefinite"/></text>
+</svg>

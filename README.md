@@ -30,6 +30,8 @@ New concepts are added regularly, organised one folder per day (`YYYY-MM-DD`).
 | [2026-12-29](./2026-12-29/) | Data Engineering Lifecycle · Stage 1 Generation — 10-topic syllabus and mastery tracker (SAT Bank running example) · Topic 2 animated deposit-flow architecture |
 | [2026-12-31](./2026-12-31/) | Warehouse → Lake → Lakehouse: the problems that led to each architecture |
 
+**Project roadmap:** [Project-Roadmap](./Project-Roadmap/) — the 7-step study approach and the 12-stage theory + practical plan, with animated diagrams.
+
 **Master syllabus:** [MASTER_SYLLABUS.md](./MASTER_SYLLABUS.md) — the full 12-layer plan for the SAT Bank production data platform.
 
 **Progress tracker:** [LEARNING_TRACKER.md](./LEARNING_TRACKER.md) — lifecycle stages and topic completion (Stage 1 Data Generation: revised core scope completed).
