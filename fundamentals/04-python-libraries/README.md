@@ -1,6 +1,6 @@
 # 04 — Python libraries: install once, reuse always
 
-[← 03 — Serverless compute](../03-serverless-compute/README.md) · [All fundamentals](../README.md)
+[← 03 — Serverless compute](../03-serverless-compute/README.md) · [All fundamentals](../README.md) · Next: [05 — Import →](../05-python-import/README.md)
 
 > **Remember this:** *Install brings the code. Import opens it. Only your code uses it.*
 
@@ -233,4 +233,4 @@ Say only what you have really done. If the pipeline is not built yet, say "I am 
 
 ---
 
-[← 03 — Serverless compute](../03-serverless-compute/README.md) · [All fundamentals](../README.md)
+[← 03 — Serverless compute](../03-serverless-compute/README.md) · [All fundamentals](../README.md) · Next: [05 — Import →](../05-python-import/README.md)
