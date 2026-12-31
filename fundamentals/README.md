@@ -10,6 +10,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 |---|---|---|---|
 | 01 | [Permission inheritance](./01-permission-inheritance/README.md) | "Grant at the top, it flows down" | Completed |
 | 02 | [Group-based access management](./02-group-based-access/README.md) | "People go in groups, permissions go on groups" | Completed |
+| 03 | [Serverless compute: interactive vs automated](./03-serverless-compute/README.md) | "A person starts interactive, a job starts automated" | Completed (one open test) |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -31,3 +32,10 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Parent-child workspace hierarchy
 - [x] Group-based access management
 - [x] Principle of least privilege
+- [x] Serverless compute
+- [x] Interactive vs automated compute
+- [x] Compute sizing
+- [x] Separation of development and automated workloads
+
+**Still to verify:**
+- [ ] Whether Free Edition can run a job on a custom 2X-Large configuration ([how to test](./03-serverless-compute/README.md#try-it-15-minutes))

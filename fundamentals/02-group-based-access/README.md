@@ -1,6 +1,6 @@
 # 02 — Group-based access management
 
-[← 01 — Permission inheritance](../01-permission-inheritance/README.md) · [All fundamentals](../README.md)
+[← 01 — Permission inheritance](../01-permission-inheritance/README.md) · [All fundamentals](../README.md) · Next: [03 — Serverless compute →](../03-serverless-compute/README.md)
 
 > **Remember this:** *People go in groups. Permissions go on groups.*
 
@@ -195,4 +195,4 @@ Give only the access needed to do the job, and nothing more.
 
 > **Who?** The group. **Where?** The parent. **How much?** The minimum. **What else?** Check the other doors.
 
-[← 01 — Permission inheritance](../01-permission-inheritance/README.md) · [All fundamentals](../README.md)
+[← 01 — Permission inheritance](../01-permission-inheritance/README.md) · [All fundamentals](../README.md) · Next: [03 — Serverless compute →](../03-serverless-compute/README.md)
