@@ -1,0 +1,55 @@
+# Fundamentals — learn it once, remember it
+
+Core platform concepts, one small topic at a time, in the order they come up while building a real data project. Written so that a complete beginner can follow, and so that nobody has to struggle with the same confusion twice.
+
+---
+
+## Topics, in order
+
+| # | Topic | Remember it as | Status |
+|---|---|---|---|
+| 01 | [Permission inheritance](./01-permission-inheritance/README.md) | "Grant at the top, it flows down" | Completed |
+| 02 | [Group-based access management](./02-group-based-access/README.md) | "People go in groups, permissions go on groups" | Completed |
+| 03 | [Serverless compute: interactive vs automated](./03-serverless-compute/README.md) | "A person starts interactive, a job starts automated" | Completed (one open test) |
+| 04 | [Python libraries: install once, reuse always](./04-python-libraries/README.md) | "Install brings the code, import opens it, only your code uses it" | Completed |
+| 05 | [Import: loading a library into your session](./05-python-import/README.md) | "Install puts it on the shelf, import brings it to the desk" | Completed |
+| 06 | [WebSocket endpoint: the address of live data](./06-websocket-endpoint/README.md) | "The protocol says how to talk, the hostname says where to go" | Completed |
+| 07 | [SSL / TLS: a safe line to the server](./07-ssl-tls/README.md) | "Check who it is, then lock the line" | Completed |
+| 08 | [Asynchronous programming with asyncio](./08-asyncio/README.md) | "Do not stand and wait, do something else until it is ready" | Completed |
+
+New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
+
+## How each topic is built
+
+1. **Remember this**: one line to keep in your head
+2. **Everyday picture**: the idea without any technology
+3. **Animated drill-down**: watch it happen, one step at a time
+4. **Detail**: how it really works, and its limits
+5. **Common confusions**: where most learners get stuck
+6. **Try it**: a short hands-on exercise
+7. **Check yourself**: answer first, then open the solution
+
+**A tip for remembering:** watch the animation once, look away, and explain it aloud in your own words. Come back tomorrow and answer *Check yourself* without re-reading. Recalling something fixes it in memory better than reading it again.
+
+## Study notes — completed
+
+- [x] Permission inheritance
+- [x] Parent-child workspace hierarchy
+- [x] Group-based access management
+- [x] Principle of least privilege
+- [x] Serverless compute
+- [x] Interactive vs automated compute
+- [x] Compute sizing
+- [x] Separation of development and automated workloads
+- [x] Module, package, library, pip and API
+- [x] Installing a library and reading its installation log
+- [x] Installing vs connecting
+- [x] Installing vs importing
+- [x] WebSocket endpoint: protocol, hostname and port
+- [x] SSL / TLS and certificate verification
+- [x] Encryption, integrity and authentication (E-I-A)
+- [x] Synchronous vs asynchronous, event loop, async and await
+- [x] Standard library vs third-party packages
+
+**Still to verify:**
+- [ ] Whether Free Edition can run a job on a custom 2X-Large configuration ([how to test](./03-serverless-compute/README.md#try-it-15-minutes))
