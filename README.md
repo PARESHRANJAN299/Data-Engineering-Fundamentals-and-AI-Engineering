@@ -28,6 +28,7 @@ New concepts are added regularly, organised one folder per day (`YYYY-MM-DD`).
 | [2026-12-10](./2026-12-10/) | Checkpointing (resume from last saved point) · Dead-Letter Queue (DLQ) · Watermark & Late-Arriving Data · Watermark for Incremental Loading (high-water mark) · Data Validation · Data Reconciliation |
 | [2026-12-11](./2026-12-11/) | Data Deduplication (keep latest record per key) · Monitoring vs Observability · Data Contracts · Data Modeling (fact, dimension, star schema) |
 | [2026-12-29](./2026-12-29/) | Data Engineering Lifecycle · Stage 1 Generation — 10-topic syllabus and mastery tracker (SAT Bank running example) · Topic 2 animated deposit-flow architecture |
+| [2026-12-31](./2026-12-31/) | Warehouse → Lake → Lakehouse: the problems that led to each architecture |
 
 **Master syllabus:** [MASTER_SYLLABUS.md](./MASTER_SYLLABUS.md) — the full 12-layer plan for the SAT Bank production data platform.
 
