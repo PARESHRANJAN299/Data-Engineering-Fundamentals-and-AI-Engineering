@@ -1,0 +1,33 @@
+# Fundamentals — learn it once, remember it
+
+Core platform concepts, one small topic at a time, in the order they come up while building a real data project. Written so that a complete beginner can follow, and so that nobody has to struggle with the same confusion twice.
+
+---
+
+## Topics, in order
+
+| # | Topic | Remember it as | Status |
+|---|---|---|---|
+| 01 | [Permission inheritance](./01-permission-inheritance/README.md) | "Grant at the top, it flows down" | Completed |
+| 02 | [Group-based access management](./02-group-based-access/README.md) | "People go in groups, permissions go on groups" | Completed |
+
+New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
+
+## How each topic is built
+
+1. **Remember this**: one line to keep in your head
+2. **Everyday picture**: the idea without any technology
+3. **Animated drill-down**: watch it happen, one step at a time
+4. **Detail**: how it really works, and its limits
+5. **Common confusions**: where most learners get stuck
+6. **Try it**: a short hands-on exercise
+7. **Check yourself**: answer first, then open the solution
+
+**A tip for remembering:** watch the animation once, look away, and explain it aloud in your own words. Come back tomorrow and answer *Check yourself* without re-reading. Recalling something fixes it in memory better than reading it again.
+
+## Study notes — completed
+
+- [x] Permission inheritance
+- [x] Parent-child workspace hierarchy
+- [x] Group-based access management
+- [x] Principle of least privilege
