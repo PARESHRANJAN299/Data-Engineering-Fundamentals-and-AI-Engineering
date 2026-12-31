@@ -2,7 +2,7 @@
 
 End-to-end Data Engineering lifecycle, with SAT Bank (a fictional bank) as the running example. This is the architecture we will eventually implement, and the checklist of concepts, techniques, patterns and technologies to master along the way.
 
-> Progress measures theoretical coverage, not practical mastery. See also: [LEARNING_TRACKER.md](./LEARNING_TRACKER.md).
+> Progress measures theoretical coverage, not practical mastery. See also: [LEARNING_TRACKER.md](./LEARNING_TRACKER.md) · [Project roadmap](./Project-Roadmap/README.md).
 
 ---
 

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 400" role="img" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<title>The 12-stage project roadmap</title>
+<desc>Twelve stages in study order: generation, operational storage, analytical storage, ingestion, transformation, data modelling, performance, serving, orchestration, governance, deployment and reliability.</desc>
+<rect width="680" height="400" rx="12" fill="#FFFFFF"/>
+<text x="340" y="24" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#2C2C2C" font-weight="600">Project roadmap: 12 stages in study order</text>
+
+<polyline points="164,84 190,84" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="190,84 184,80 184,88" fill="#878787"/>
+<polyline points="326,84 352,84" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="352,84 346,80 346,88" fill="#878787"/>
+<polyline points="488,84 514,84" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="514,84 508,80 508,88" fill="#878787"/>
+<polyline points="582,116 582,166" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="582,166 578,160 586,160" fill="#878787"/>
+<polyline points="514,198 488,198" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="488,198 494,202 494,194" fill="#878787"/>
+<polyline points="352,198 326,198" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="326,198 332,202 332,194" fill="#878787"/>
+<polyline points="190,198 164,198" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="164,198 170,202 170,194" fill="#878787"/>
+<polyline points="96,230 96,280" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="96,280 92,274 100,274" fill="#878787"/>
+<polyline points="164,312 190,312" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="190,312 184,308 184,316" fill="#878787"/>
+<polyline points="326,312 352,312" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="352,312 346,308 346,316" fill="#878787"/>
+<polyline points="488,312 514,312" fill="none" stroke="#878787" stroke-width="1.5"/>
+<polygon points="514,312 508,308 508,316" fill="#878787"/>
+<rect x="28" y="52" width="136" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="28" y="52" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0.45"><animate attributeName="opacity" values="0.45;0" keyTimes="0;0.0833" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="96.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C" font-weight="600">1. Generation</text>
+<text x="96.0" y="95" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">Coinbase</text>
+<rect x="190" y="52" width="136" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="190" y="52" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.0833;0.1667" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="258.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C" font-weight="600">2. Operational DB</text>
+<text x="258.0" y="95" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">PostgreSQL</text>
+<rect x="352" y="52" width="136" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="352" y="52" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.1667;0.2500" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="420.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C" font-weight="600">3. Analytical store</text>
+<text x="420.0" y="95" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">S3, Delta Lake</text>
+<rect x="514" y="52" width="136" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="514" y="52" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.2500;0.3333" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="582.0" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041" font-weight="600">4. Ingestion</text>
+<text x="582.0" y="95" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Kinesis, Firehose</text>
+<rect x="514" y="166" width="136" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="514" y="166" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.3333;0.4167" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="582.0" y="189" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041" font-weight="600">5. Transformation</text>
+<text x="582.0" y="209" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">PySpark, SQL</text>
+<rect x="352" y="166" width="136" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="352" y="166" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.4167;0.5000" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="420.0" y="189" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041" font-weight="600">6. Data modelling</text>
+<text x="420.0" y="209" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Star schema, SCD</text>
+<rect x="190" y="166" width="136" height="64" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<rect x="190" y="166" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.5000;0.5833" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="258.0" y="189" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#712B13" font-weight="600">7. Performance</text>
+<text x="258.0" y="209" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">Spark tuning</text>
+<rect x="28" y="166" width="136" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="28" y="166" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.5833;0.6667" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="96.0" y="189" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#085041" font-weight="600">8. Serving</text>
+<text x="96.0" y="209" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Databricks SQL</text>
+<rect x="28" y="280" width="136" height="64" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<rect x="28" y="280" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.6667;0.7500" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="96.0" y="303" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#712B13" font-weight="600">9. Orchestration</text>
+<text x="96.0" y="323" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">Databricks Jobs</text>
+<rect x="190" y="280" width="136" height="64" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<rect x="190" y="280" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.7500;0.8333" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="258.0" y="303" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#712B13" font-weight="600">10. Governance</text>
+<text x="258.0" y="323" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">Unity Catalog</text>
+<rect x="352" y="280" width="136" height="64" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<rect x="352" y="280" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45;0" keyTimes="0;0.8333;0.9167" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="420.0" y="303" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#712B13" font-weight="600">11. Deployment</text>
+<text x="420.0" y="323" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">Asset Bundles</text>
+<rect x="514" y="280" width="136" height="64" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<rect x="514" y="280" width="136" height="64" rx="8" fill="#EF9F27" stroke="#BA7517" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.45" keyTimes="0;0.9167" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></rect>
+<text x="582.0" y="303" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#712B13" font-weight="600">12. Reliability</text>
+<text x="582.0" y="323" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">CloudWatch</text>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M164 84 L190 84" keyPoints="0;0;1;1" keyTimes="0;0.0500;0.0833;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.0500;0.0833" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M326 84 L352 84" keyPoints="0;0;1;1" keyTimes="0;0.1333;0.1667;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.1333;0.1667" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M488 84 L514 84" keyPoints="0;0;1;1" keyTimes="0;0.2167;0.2500;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.2167;0.2500" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M582 116 L582 166" keyPoints="0;0;1;1" keyTimes="0;0.3000;0.3333;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.3000;0.3333" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M514 198 L488 198" keyPoints="0;0;1;1" keyTimes="0;0.3833;0.4167;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.3833;0.4167" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M352 198 L326 198" keyPoints="0;0;1;1" keyTimes="0;0.4667;0.5000;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.4667;0.5000" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M190 198 L164 198" keyPoints="0;0;1;1" keyTimes="0;0.5500;0.5833;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5500;0.5833" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M96 230 L96 280" keyPoints="0;0;1;1" keyTimes="0;0.6333;0.6667;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.6333;0.6667" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M164 312 L190 312" keyPoints="0;0;1;1" keyTimes="0;0.7167;0.7500;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.7167;0.7500" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M326 312 L352 312" keyPoints="0;0;1;1" keyTimes="0;0.8000;0.8333;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.8000;0.8333" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#D85A30" opacity="0"><animateMotion path="M488 312 L514 312" keyPoints="0;0;1;1" keyTimes="0;0.8833;0.9167;1" calcMode="linear" dur="30.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.8833;0.9167" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></circle>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="1">Stage 1 of 12: Coinbase live market events.<animate attributeName="opacity" values="1;0" keyTimes="0;0.0833" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 2 of 12: ACID, transactions and indexes in PostgreSQL.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.0833;0.1667" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 3 of 12: Parquet and Delta Lake on S3 and Databricks.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.1667;0.2500" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 4 of 12: Batch, streaming and CDC with Python, Kinesis, Firehose.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.2500;0.3333" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 5 of 12: Joins, deduplication, windows and MERGE in PySpark and SQL.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.3333;0.4167" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 6 of 12: Facts, dimensions, star schema and SCD in Delta tables.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.4167;0.5000" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 7 of 12: Partitioning, shuffle, skew and caching in Spark.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5000;0.5833" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 8 of 12: Aggregations, views and analytical queries in Databricks SQL.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5833;0.6667" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 9 of 12: DAGs, scheduling, retries and backfill in Databricks Jobs.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.6667;0.7500" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 10 of 12: Access control, lineage and metadata in Unity Catalog.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.7500;0.8333" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 11 of 12: Git, CI/CD and environments with Databricks Asset Bundles.<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.8333;0.9167" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" opacity="0">Stage 12 of 12: Testing, monitoring and recovery: CloudWatch, Databricks.<animate attributeName="opacity" values="0;1" keyTimes="0;0.9167" calcMode="discrete" dur="30.0s" repeatCount="indefinite"/></text>
+</svg>
