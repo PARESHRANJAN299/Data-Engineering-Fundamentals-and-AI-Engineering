@@ -1,6 +1,6 @@
 # 05 — Import: loading a library into your session
 
-[← 04 — Python libraries](../04-python-libraries/README.md) · [All fundamentals](../README.md)
+[← 04 — Python libraries](../04-python-libraries/README.md) · [All fundamentals](../README.md) · Next: [06 — WebSocket endpoint →](../06-websocket-endpoint/README.md)
 
 > **Remember this:** *Install puts it on the shelf. Import brings it to the desk.*
 
@@ -165,6 +165,6 @@ No. The code is loaded. A connection opens only when we call `connect()`.
 
 ---
 
-**Where the project stands:** installed ✓ → imported ✓ → **next: write the code that connects**
+**Where the project stands:** installed ✓ → imported ✓ → **next: set the address of the source**
 
-[← 04 — Python libraries](../04-python-libraries/README.md) · [All fundamentals](../README.md)
+[← 04 — Python libraries](../04-python-libraries/README.md) · [All fundamentals](../README.md) · Next: [06 — WebSocket endpoint →](../06-websocket-endpoint/README.md)
