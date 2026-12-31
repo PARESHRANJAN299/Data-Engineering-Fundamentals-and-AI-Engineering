@@ -1,6 +1,6 @@
 # 07 — SSL / TLS: a safe line to the server
 
-[← 06 — WebSocket endpoint](../06-websocket-endpoint/README.md) · [All fundamentals](../README.md)
+[← 06 — WebSocket endpoint](../06-websocket-endpoint/README.md) · [All fundamentals](../README.md) · Next: [08 — asyncio →](../08-asyncio/README.md)
 
 > **Remember this:** *TLS does two jobs: check who it is, then lock the line.*
 
@@ -204,6 +204,6 @@ It is part of Python's standard library, so it is already there. We only import 
 
 ---
 
-**Where the project stands:** installed ✓ → imported ✓ → address set ✓ → secure rules ready ✓ → **next: connect**
+**Where the project stands:** installed ✓ → imported ✓ → address set ✓ → secure rules ready ✓ → **next: understand asynchronous code**
 
-[← 06 — WebSocket endpoint](../06-websocket-endpoint/README.md) · [All fundamentals](../README.md)
+[← 06 — WebSocket endpoint](../06-websocket-endpoint/README.md) · [All fundamentals](../README.md) · Next: [08 — asyncio →](../08-asyncio/README.md)
