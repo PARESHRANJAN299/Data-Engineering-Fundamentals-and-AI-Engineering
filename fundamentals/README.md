@@ -46,6 +46,7 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Installing vs importing
 - [x] WebSocket endpoint: protocol, hostname and port
 - [x] SSL / TLS and certificate verification
+- [x] Encryption, integrity and authentication (E-I-A)
 - [x] Standard library vs third-party packages
 
 **Still to verify:**
