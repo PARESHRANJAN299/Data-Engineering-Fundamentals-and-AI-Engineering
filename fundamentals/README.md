@@ -14,6 +14,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 04 | [Python libraries: install once, reuse always](./04-python-libraries/README.md) | "Install brings the code, import opens it, only your code uses it" | Completed |
 | 05 | [Import: loading a library into your session](./05-python-import/README.md) | "Install puts it on the shelf, import brings it to the desk" | Completed |
 | 06 | [WebSocket endpoint: the address of live data](./06-websocket-endpoint/README.md) | "The protocol says how to talk, the hostname says where to go" | Completed |
+| 07 | [SSL / TLS: a safe line to the server](./07-ssl-tls/README.md) | "Check who it is, then lock the line" | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -44,6 +45,8 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Installing vs connecting
 - [x] Installing vs importing
 - [x] WebSocket endpoint: protocol, hostname and port
+- [x] SSL / TLS and certificate verification
+- [x] Standard library vs third-party packages
 
 **Still to verify:**
 - [ ] Whether Free Edition can run a job on a custom 2X-Large configuration ([how to test](./03-serverless-compute/README.md#try-it-15-minutes))

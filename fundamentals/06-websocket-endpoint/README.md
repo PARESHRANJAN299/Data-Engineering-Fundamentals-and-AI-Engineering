@@ -1,6 +1,6 @@
 # 06 — WebSocket endpoint: the address of live data
 
-[← 05 — Import](../05-python-import/README.md) · [All fundamentals](../README.md)
+[← 05 — Import](../05-python-import/README.md) · [All fundamentals](../README.md) · Next: [07 — SSL / TLS →](../07-ssl-tls/README.md)
 
 > **Remember this:** *The protocol says how to talk. The hostname says where to go.*
 
@@ -195,6 +195,6 @@ No. A piece of text is stored in a variable. `connect(url)` opens the connection
 
 ---
 
-**Where the project stands:** installed ✓ → imported ✓ → address set ✓ → **next: connect**
+**Where the project stands:** installed ✓ → imported ✓ → address set ✓ → **next: make the line secure**
 
-[← 05 — Import](../05-python-import/README.md) · [All fundamentals](../README.md)
+[← 05 — Import](../05-python-import/README.md) · [All fundamentals](../README.md) · Next: [07 — SSL / TLS →](../07-ssl-tls/README.md)
