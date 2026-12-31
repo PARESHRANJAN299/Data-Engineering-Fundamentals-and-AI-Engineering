@@ -3,6 +3,8 @@
 Progress through the data engineering lifecycle, with SAT Bank (a fictional bank) as the running example.
 
 > The percentages measure **theoretical coverage**, not practical mastery.
+>
+> The full end-to-end plan (12 layers, concepts, techniques, patterns and technologies) is in [MASTER_SYLLABUS.md](./MASTER_SYLLABUS.md). Since that syllabus was written, the following were also covered: PostgreSQL transactions and ACID, indexes, row vs column storage, OLTP vs OLAP, warehouse/lake/lakehouse, and atomicity/versioning/time travel.
 
 ## Overall lifecycle
 
