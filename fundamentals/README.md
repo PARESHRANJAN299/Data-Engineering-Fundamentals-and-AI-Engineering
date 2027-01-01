@@ -55,6 +55,7 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] First connection and receiving a live message
 - [x] Data inspection: event, state, observation and identifiers
 - [x] Data granularity (grain)
+- [x] Composite key, and how to prove the grain
 - [x] Standard library vs third-party packages
 
 **Still to verify:**

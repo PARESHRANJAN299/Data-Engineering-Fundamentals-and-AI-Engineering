@@ -139,6 +139,45 @@ HAVING COUNT(*) > 1
 
 ---
 
+## Challenge: find the grain of this dataset
+
+You receive this data:
+
+| Date | Brand | Channel | Revenue |
+|---|---|---|---|
+| Jan 1 | Dove | Amazon | 5,000 |
+| Jan 1 | Dove | Walmart | 7,000 |
+| Jan 1 | Degree | Amazon | 3,000 |
+| Jan 2 | Dove | Amazon | 6,000 |
+
+Assume that each combination has one record. **Is it daily-level, brand-level, channel-level, or a combination?** Decide before you open the answer.
+
+<details>
+<summary><b>Answer, with animated proof</b></summary>
+
+**The granularity is Daily × Brand × Channel.** Each record is the revenue of one brand, through one channel, on one particular day.
+
+![Animation: date with brand, brand with channel, and date with channel each have a repeated combination, only all three columns together are unique](./find-the-grain.svg)
+
+**How to prove it.** Remove one column at a time and look for repeats:
+
+| Columns tested | Repeated combination | Enough? |
+|---|---|---|
+| Date + Brand | Jan 1, Dove (rows 1 and 2) | No |
+| Brand + Channel | Dove, Amazon (rows 1 and 4) | No |
+| Date + Channel | Jan 1, Amazon (rows 1 and 3) | No |
+| **Date + Brand + Channel** | none | **Yes** |
+
+Together, these columns form a **composite key**: a key made of more than one column. This is true as long as each combination stays unique.
+
+**"It is daily data" is only one third of the answer.** With that idea, a colleague may expect one row per day and read 5,000 as the revenue of Jan 1. The real total of Jan 1 is 5,000 + 7,000 + 3,000 = **15,000**.
+
+**Would it still be unique tomorrow?** Four rows can be unique by luck. If the source later sends one row per *product size*, or sends a correction as a second row, the grain has changed and the key breaks. So keep the uniqueness check running in the pipeline, not only on the first day.
+
+</details>
+
+---
+
 ## Try it (15 minutes)
 
 Run these in a Databricks notebook.
