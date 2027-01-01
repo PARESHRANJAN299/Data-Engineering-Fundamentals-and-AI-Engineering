@@ -18,6 +18,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 08 | [Asynchronous programming with asyncio](./08-asyncio/README.md) | "Do not stand and wait, do something else until it is ready" | Completed |
 | 09 | [First connection: can Databricks reach Coinbase?](./09-first-connection/README.md) | "Open the door, check it works, close the door. Data comes later" | Completed |
 | 10 | [Data inspection: understand before you store](./10-data-inspection/README.md) | "Look first, store second, transform last" | Completed (one open question) |
+| 11 | [Data granularity: what does one row represent?](./11-data-granularity/README.md) | "One row is one ..." | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -53,6 +54,7 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Synchronous vs asynchronous, event loop, async and await
 - [x] First connection and receiving a live message
 - [x] Data inspection: event, state, observation and identifiers
+- [x] Data granularity (grain)
 - [x] Standard library vs third-party packages
 
 **Still to verify:**

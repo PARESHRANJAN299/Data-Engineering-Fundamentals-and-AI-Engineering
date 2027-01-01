@@ -1,6 +1,6 @@
 # 10 — Data inspection: understand before you store
 
-[← 09 — First connection](../09-first-connection/README.md) · [All fundamentals](../README.md)
+[← 09 — First connection](../09-first-connection/README.md) · [All fundamentals](../README.md) · Next: [11 — Data granularity →](../11-data-granularity/README.md)
 
 > **Remember this:** *Look first. Store second. Transform last.*
 
@@ -275,6 +275,6 @@ A buyer. They came and accepted the waiting seller's price.
 
 ---
 
-**Where the project stands:** connected ✓ → first message received ✓ → data understood ✓ (one open question: `side`) → **next: store the raw messages**
+**Where the project stands:** connected ✓ → first message received ✓ → data understood ✓ (one open question: `side`) → **next: define what one row represents**
 
-[← 09 — First connection](../09-first-connection/README.md) · [All fundamentals](../README.md)
+[← 09 — First connection](../09-first-connection/README.md) · [All fundamentals](../README.md) · Next: [11 — Data granularity →](../11-data-granularity/README.md)
