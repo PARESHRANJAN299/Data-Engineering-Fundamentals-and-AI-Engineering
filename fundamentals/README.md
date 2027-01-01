@@ -16,6 +16,8 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 06 | [WebSocket endpoint: the address of live data](./06-websocket-endpoint/README.md) | "The protocol says how to talk, the hostname says where to go" | Completed |
 | 07 | [SSL / TLS: a safe line to the server](./07-ssl-tls/README.md) | "Check who it is, then lock the line" | Completed |
 | 08 | [Asynchronous programming with asyncio](./08-asyncio/README.md) | "Do not stand and wait, do something else until it is ready" | Completed |
+| 09 | [First connection: can Databricks reach Coinbase?](./09-first-connection/README.md) | "Open the door, check it works, close the door. Data comes later" | Completed |
+| 10 | [Data inspection: understand before you store](./10-data-inspection/README.md) | "Look first, store second, transform last" | Completed (one open question) |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -49,7 +51,10 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] SSL / TLS and certificate verification
 - [x] Encryption, integrity and authentication (E-I-A)
 - [x] Synchronous vs asynchronous, event loop, async and await
+- [x] First connection and receiving a live message
+- [x] Data inspection: event, state, observation and identifiers
 - [x] Standard library vs third-party packages
 
 **Still to verify:**
+- [ ] Whether `side` in the Coinbase ticker message means maker or taker ([how to test](./10-data-inspection/README.md#try-it-15-minutes))
 - [ ] Whether Free Edition can run a job on a custom 2X-Large configuration ([how to test](./03-serverless-compute/README.md#try-it-15-minutes))
