@@ -1,6 +1,6 @@
 # 12 — Two types of watermarks: same word, different jobs
 
-[← 11 — Data granularity](../11-data-granularity/README.md) · [All fundamentals](../README.md)
+[← 11 — Data granularity](../11-data-granularity/README.md) · [All fundamentals](../README.md) · Next: [13 — Data structures →](../13-data-structures/README.md)
 
 > **Remember this:** *Incremental watermark = a bookmark. Streaming watermark = a closing door.*
 
@@ -206,4 +206,4 @@ Rows that arrived late with a time below the saved watermark. I would compare so
 
 **Read more in this repo:** [Streaming watermark and late data, and the high-water mark (2026-12-10)](../../2026-12-10/README.md) · [Topic 10: event time in our Coinbase message](../10-data-inspection/README.md)
 
-[← 11 — Data granularity](../11-data-granularity/README.md) · [All fundamentals](../README.md)
+[← 11 — Data granularity](../11-data-granularity/README.md) · [All fundamentals](../README.md) · Next: [13 — Data structures →](../13-data-structures/README.md)

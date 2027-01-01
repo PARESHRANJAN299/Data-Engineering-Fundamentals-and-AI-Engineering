@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 400" role="img" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<title>One trade, three shapes</title>
+<desc>The same trade is shown as a table row, as a JSON record and as a voice recording. A question about the price is easy for the table, possible by key for JSON, and needs extraction for the recording.</desc>
+<rect width="680" height="400" rx="12" fill="#FFFFFF"/>
+<text x="340" y="24" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#2C2C2C" font-weight="600">One trade, three shapes</text>
+<rect x="20" y="50" width="204" height="190" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="1"/>
+<text x="122" y="70" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#0C447C" font-weight="600">STRUCTURED</text>
+<text x="122" y="88" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">PostgreSQL table</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0;0;1;0;0" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><rect x="20" y="50" width="204" height="190" rx="8" fill="none" stroke="#EF9F27" stroke-width="3.5"/></g>
+<rect x="238" y="50" width="204" height="190" rx="8" fill="#FFFFFF" stroke="#BA7517" stroke-width="1"/>
+<text x="340" y="70" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#6B4308" font-weight="600">SEMI-STRUCTURED</text>
+<text x="340" y="88" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#BA7517">JSON</text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;0;0;1;0" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><rect x="238" y="50" width="204" height="190" rx="8" fill="none" stroke="#EF9F27" stroke-width="3.5"/></g>
+<rect x="456" y="50" width="204" height="190" rx="8" fill="#FFFFFF" stroke="#993C1D" stroke-width="1"/>
+<text x="558" y="70" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#712B13" font-weight="600">UNSTRUCTURED</text>
+<text x="558" y="88" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">audio recording</text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;1;0;0;1" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><rect x="456" y="50" width="204" height="190" rx="8" fill="none" stroke="#EF9F27" stroke-width="3.5"/></g>
+<rect x="32" y="112" width="74" height="30" fill="#185FA5" stroke="#185FA5"/><text x="69.0" y="127" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF" font-weight="600">product</text>
+<rect x="106" y="112" width="56" height="30" fill="#185FA5" stroke="#185FA5"/><text x="134.0" y="127" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF" font-weight="600">price</text>
+<rect x="162" y="112" width="50" height="30" fill="#185FA5" stroke="#185FA5"/><text x="187.0" y="127" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF" font-weight="600">size</text>
+<rect x="32" y="142" width="74" height="30" fill="#FFFFFF" stroke="#185FA5"/><text x="69.0" y="157" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0C447C">BTC-USD</text>
+<rect x="106" y="142" width="56" height="30" fill="#FFFFFF" stroke="#185FA5"/><text x="134.0" y="157" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0C447C">49069</text>
+<rect x="162" y="142" width="50" height="30" fill="#FFFFFF" stroke="#185FA5"/><text x="187.0" y="157" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0C447C">0.01</text>
+<rect x="32" y="172" width="74" height="30" fill="#FFFFFF" stroke="#185FA5"/><text x="69.0" y="187" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0C447C">ETH-USD</text>
+<rect x="106" y="172" width="56" height="30" fill="#FFFFFF" stroke="#185FA5"/><text x="134.0" y="187" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0C447C">3500</text>
+<rect x="162" y="172" width="50" height="30" fill="#FFFFFF" stroke="#185FA5"/><text x="187.0" y="187" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0C447C">2</text>
+<rect x="250" y="108" width="180" height="112" rx="6" fill="#2C2C2C"/>
+<text font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" x="260" y="124" text-anchor="start" dominant-baseline="central" font-size="10.5" fill="#F2F2F2">{</text>
+<text font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" x="272" y="150" text-anchor="start" dominant-baseline="central" font-size="10.5" fill="#F2F2F2">"product_id": "BTC-USD",</text>
+<text font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" x="272" y="176" text-anchor="start" dominant-baseline="central" font-size="10.5" fill="#F2F2F2">"price": "49069"</text>
+<text font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" x="260" y="202" text-anchor="start" dominant-baseline="central" font-size="10.5" fill="#F2F2F2">}</text>
+<rect x="470" y="154.0" width="3.5" height="8.0" rx="1.5" fill="#993C1D"/>
+<rect x="476" y="129.7" width="3.5" height="56.5" rx="1.5" fill="#993C1D"/>
+<rect x="482" y="143.7" width="3.5" height="28.6" rx="1.5" fill="#993C1D"/>
+<rect x="488" y="145.7" width="3.5" height="24.5" rx="1.5" fill="#993C1D"/>
+<rect x="494" y="151.8" width="3.5" height="12.3" rx="1.5" fill="#993C1D"/>
+<rect x="500" y="152.4" width="3.5" height="11.2" rx="1.5" fill="#993C1D"/>
+<rect x="506" y="137.7" width="3.5" height="40.6" rx="1.5" fill="#993C1D"/>
+<rect x="512" y="146.7" width="3.5" height="22.7" rx="1.5" fill="#993C1D"/>
+<rect x="518" y="132.0" width="3.5" height="52.0" rx="1.5" fill="#993C1D"/>
+<rect x="524" y="133.8" width="3.5" height="48.4" rx="1.5" fill="#993C1D"/>
+<rect x="530" y="144.4" width="3.5" height="27.2" rx="1.5" fill="#993C1D"/>
+<rect x="536" y="138.0" width="3.5" height="39.9" rx="1.5" fill="#993C1D"/>
+<rect x="542" y="153.2" width="3.5" height="9.6" rx="1.5" fill="#993C1D"/>
+<rect x="548" y="151.6" width="3.5" height="12.9" rx="1.5" fill="#993C1D"/>
+<rect x="554" y="146.6" width="3.5" height="22.7" rx="1.5" fill="#993C1D"/>
+<rect x="560" y="141.9" width="3.5" height="32.3" rx="1.5" fill="#993C1D"/>
+<rect x="566" y="130.6" width="3.5" height="54.9" rx="1.5" fill="#993C1D"/>
+<rect x="572" y="151.1" width="3.5" height="13.9" rx="1.5" fill="#993C1D"/>
+<rect x="578" y="129.2" width="3.5" height="57.6" rx="1.5" fill="#993C1D"/>
+<rect x="584" y="145.7" width="3.5" height="24.6" rx="1.5" fill="#993C1D"/>
+<rect x="590" y="145.0" width="3.5" height="26.1" rx="1.5" fill="#993C1D"/>
+<rect x="596" y="152.1" width="3.5" height="11.7" rx="1.5" fill="#993C1D"/>
+<rect x="602" y="151.6" width="3.5" height="12.9" rx="1.5" fill="#993C1D"/>
+<rect x="608" y="137.6" width="3.5" height="40.9" rx="1.5" fill="#993C1D"/>
+<rect x="614" y="149.1" width="3.5" height="17.9" rx="1.5" fill="#993C1D"/>
+<rect x="620" y="130.5" width="3.5" height="55.0" rx="1.5" fill="#993C1D"/>
+<rect x="626" y="135.8" width="3.5" height="44.4" rx="1.5" fill="#993C1D"/>
+<rect x="632" y="142.2" width="3.5" height="31.5" rx="1.5" fill="#993C1D"/>
+<rect x="638" y="138.6" width="3.5" height="38.9" rx="1.5" fill="#993C1D"/>
+<rect x="644" y="154.0" width="3.5" height="8.0" rx="1.5" fill="#993C1D"/>
+<text x="558" y="214" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">“…buy Bitcoin at forty-nine…”</text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;1;1;1" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><rect x="210" y="254" width="260" height="32" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/><text x="340.0" y="270.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C" font-weight="600">What was the price?</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;1;1;1" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><rect x="30" y="300" width="184" height="20" rx="10" fill="#0F6E56"/><text x="122.0" y="310.5" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF" font-weight="600">✓ SELECT price</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;1;1" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><rect x="248" y="300" width="184" height="20" rx="10" fill="#BA7517"/><text x="340.0" y="310.5" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF" font-weight="600">✓ key “price”, if present</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;1" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><rect x="466" y="300" width="184" height="20" rx="10" fill="#993C1D"/><text x="558.0" y="310.5" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF" font-weight="600">speech to text, then search</text></g>
+<text x="340" y="344" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5E5E">less structure  →  more work before you can query it</text>
+<g opacity="1"><animate attributeName="opacity" values="1;0;0;0;0;0;0" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C">1 of 7: The same trade can be stored in three very different ways.</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0;0;0;0;0" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C">2 of 7: STRUCTURED: fixed rows and columns. Every row has the same shape.</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;0;0;0;0" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C">3 of 7: SEMI-STRUCTURED: keys and values. Each record describes itself.</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;1;0;0;0" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C">4 of 7: UNSTRUCTURED: a recorded phone call. No fields that a query can read.</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;1;0;0" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C">5 of 7: Question: what was the price? Table: read the column.</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;1;0" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C">6 of 7: JSON: look for the key “price”. It may be missing in some records.</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;0;1" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571" calcMode="discrete" dur="28s" repeatCount="indefinite"/><text x="340" y="378" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2C">7 of 7: Recording: first turn speech into text, then find the price.</text></g>
+</svg>
