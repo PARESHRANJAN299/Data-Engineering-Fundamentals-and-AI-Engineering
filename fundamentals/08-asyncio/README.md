@@ -1,6 +1,6 @@
 # 08 — Asynchronous programming with asyncio
 
-[← 07 — SSL / TLS](../07-ssl-tls/README.md) · [All fundamentals](../README.md)
+[← 07 — SSL / TLS](../07-ssl-tls/README.md) · [All fundamentals](../README.md) · Next: [09 — First connection →](../09-first-connection/README.md)
 
 > **Remember this:** *Do not stand and wait. Do something else until it is ready.*
 
@@ -221,4 +221,4 @@ Use `await main()` instead, because the notebook already has an event loop.
 
 **Where the project stands:** installed ✓ → imported ✓ → address set ✓ → secure rules ready ✓ → async understood ✓ → **next: connect**
 
-[← 07 — SSL / TLS](../07-ssl-tls/README.md) · [All fundamentals](../README.md)
+[← 07 — SSL / TLS](../07-ssl-tls/README.md) · [All fundamentals](../README.md) · Next: [09 — First connection →](../09-first-connection/README.md)

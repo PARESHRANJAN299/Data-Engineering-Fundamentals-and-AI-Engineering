@@ -16,6 +16,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 06 | [WebSocket endpoint: the address of live data](./06-websocket-endpoint/README.md) | "The protocol says how to talk, the hostname says where to go" | Completed |
 | 07 | [SSL / TLS: a safe line to the server](./07-ssl-tls/README.md) | "Check who it is, then lock the line" | Completed |
 | 08 | [Asynchronous programming with asyncio](./08-asyncio/README.md) | "Do not stand and wait, do something else until it is ready" | Completed |
+| 09 | [First connection: can Databricks reach Coinbase?](./09-first-connection/README.md) | "Open the door, check it works, close the door. Data comes later" | Written, Databricks result pending |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -52,4 +53,5 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Standard library vs third-party packages
 
 **Still to verify:**
+- [ ] Whether our Databricks workspace can connect to Coinbase ([run the test](./09-first-connection/README.md#project-step-run-the-connection-test))
 - [ ] Whether Free Edition can run a job on a custom 2X-Large configuration ([how to test](./03-serverless-compute/README.md#try-it-15-minutes))
