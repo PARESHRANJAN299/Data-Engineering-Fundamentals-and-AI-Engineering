@@ -1,6 +1,6 @@
 # 16 — Primary key, foreign key and one-to-many
 
-[← 15 — Schema evolution](../15-schema-evolution/README.md) · [All fundamentals](../README.md)
+[← 15 — Schema evolution](../15-schema-evolution/README.md) · [All fundamentals](../README.md) · Next: [17 — Cardinality →](../17-cardinality/README.md)
 
 > **Remember this:** *The primary key says "this is me". The foreign key says "I belong to".*
 
@@ -270,4 +270,4 @@ At least 10 trades have a `product_id` that is not in products, or that is `NULL
 
 ---
 
-[← 15 — Schema evolution](../15-schema-evolution/README.md) · [All fundamentals](../README.md)
+[← 15 — Schema evolution](../15-schema-evolution/README.md) · [All fundamentals](../README.md) · Next: [17 — Cardinality →](../17-cardinality/README.md)

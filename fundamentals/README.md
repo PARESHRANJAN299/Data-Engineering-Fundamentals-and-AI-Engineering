@@ -24,6 +24,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 14 | [Schema drift and schema enforcement](./14-schema-drift/README.md) | "Drift is the surprise, enforcement is the guard at the door" | Completed |
 | 15 | [Schema evolution](./15-schema-evolution/README.md) | "Drift surprises you, enforcement stops it, evolution is your yes" | Completed |
 | 16 | [Primary key, foreign key and one-to-many](./16-keys-and-relationships/README.md) | "This is me, I belong to" | Completed |
+| 17 | [Cardinality](./17-cardinality/README.md) | "Ask the question from both sides" | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -66,6 +67,7 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Schema drift and schema enforcement
 - [x] Schema evolution, backfill and required columns
 - [x] Primary key, foreign key and one-to-many relationship
+- [x] Cardinality: one-to-one, one-to-many and many-to-many
 - [x] Standard library vs third-party packages
 
 **Still to verify:**
