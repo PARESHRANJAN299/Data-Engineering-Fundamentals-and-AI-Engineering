@@ -1,6 +1,6 @@
 # 14 — Schema drift and schema enforcement
 
-[← 13 — Data structures](../13-data-structures/README.md) · [All fundamentals](../README.md)
+[← 13 — Data structures](../13-data-structures/README.md) · [All fundamentals](../README.md) · Next: [15 — Schema evolution →](../15-schema-evolution/README.md)
 
 > **Remember this:** *Drift is the surprise. Enforcement is the guard at the door.*
 
@@ -106,7 +106,7 @@ Do not repair it blindly. Ask, then choose:
 | Question | If yes |
 |---|---|
 | Is it a mistake at the source? | They repair it. We keep rejecting |
-| Is it a useful, intended change? | Extend the table on purpose: **schema evolution** |
+| Is it a useful, intended change? | Extend the table on purpose: **[schema evolution](../15-schema-evolution/README.md)** |
 | Is it intended, but not useful for us? | Select only the columns we need |
 
 Schema evolution is an explicit decision:
@@ -270,4 +270,4 @@ None. The structure is identical. You need a data contract and checks on the val
 
 **Read more in this repo:** [Data validation (2026-12-10)](../../2026-12-10/README.md) · [Data contracts (2026-12-11)](../../2026-12-11/README.md)
 
-[← 13 — Data structures](../13-data-structures/README.md) · [All fundamentals](../README.md)
+[← 13 — Data structures](../13-data-structures/README.md) · [All fundamentals](../README.md) · Next: [15 — Schema evolution →](../15-schema-evolution/README.md)
