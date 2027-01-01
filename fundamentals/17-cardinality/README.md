@@ -1,6 +1,6 @@
 # 17 — Cardinality
 
-[← 16 — Keys and relationships](../16-keys-and-relationships/README.md) · [All fundamentals](../README.md)
+[← 16 — Keys and relationships](../16-keys-and-relationships/README.md) · [All fundamentals](../README.md) · Next: [18 — Source documentation →](../18-source-documentation/README.md)
 
 > **Remember this:** *Ask the question from both sides.*
 
@@ -206,4 +206,4 @@ High: it has almost as many different values as rows. `product_id` with 100 valu
 
 ---
 
-[← 16 — Keys and relationships](../16-keys-and-relationships/README.md) · [All fundamentals](../README.md)
+[← 16 — Keys and relationships](../16-keys-and-relationships/README.md) · [All fundamentals](../README.md) · Next: [18 — Source documentation →](../18-source-documentation/README.md)
