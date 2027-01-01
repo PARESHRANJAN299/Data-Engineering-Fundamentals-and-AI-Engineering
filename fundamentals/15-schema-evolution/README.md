@@ -1,6 +1,6 @@
 # 15 — Schema evolution
 
-[← 14 — Schema drift and enforcement](../14-schema-drift/README.md) · [All fundamentals](../README.md)
+[← 14 — Schema drift and enforcement](../14-schema-drift/README.md) · [All fundamentals](../README.md) · Next: [16 — Keys and relationships →](../16-keys-and-relationships/README.md)
 
 > **Remember this:** *Drift surprises you. Enforcement stops it. Evolution is your "yes".*
 
@@ -276,4 +276,4 @@ Every unexpected column is accepted, including spelling mistakes. The protection
 
 ---
 
-[← 14 — Schema drift and enforcement](../14-schema-drift/README.md) · [All fundamentals](../README.md)
+[← 14 — Schema drift and enforcement](../14-schema-drift/README.md) · [All fundamentals](../README.md) · Next: [16 — Keys and relationships →](../16-keys-and-relationships/README.md)

@@ -23,6 +23,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 13 | [Structured, semi-structured and unstructured data](./13-data-structures/README.md) | "A form, a labelled box, a photograph" | Completed |
 | 14 | [Schema drift and schema enforcement](./14-schema-drift/README.md) | "Drift is the surprise, enforcement is the guard at the door" | Completed |
 | 15 | [Schema evolution](./15-schema-evolution/README.md) | "Drift surprises you, enforcement stops it, evolution is your yes" | Completed |
+| 16 | [Primary key, foreign key and one-to-many](./16-keys-and-relationships/README.md) | "This is me, I belong to" | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -64,8 +65,10 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Structured, semi-structured and unstructured data
 - [x] Schema drift and schema enforcement
 - [x] Schema evolution, backfill and required columns
+- [x] Primary key, foreign key and one-to-many relationship
 - [x] Standard library vs third-party packages
 
 **Still to verify:**
 - [ ] Whether `side` in the Coinbase ticker message means maker or taker ([how to test](./10-data-inspection/README.md#try-it-15-minutes))
+- [ ] Whether Coinbase numbers `trade_id` separately for each product ([why it matters](./16-keys-and-relationships/README.md#the-small-star-trade_id-pk))
 - [ ] Whether Free Edition can run a job on a custom 2X-Large configuration ([how to test](./03-serverless-compute/README.md#try-it-15-minutes))
