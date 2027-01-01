@@ -1,6 +1,6 @@
 # 09 — First connection: can Databricks reach Coinbase?
 
-[← 08 — asyncio](../08-asyncio/README.md) · [All fundamentals](../README.md)
+[← 08 — asyncio](../08-asyncio/README.md) · [All fundamentals](../README.md) · Next: [10 — Data inspection →](../10-data-inspection/README.md)
 
 > **Remember this:** *Open the door, check the door works, close the door. Data comes later.*
 
@@ -50,7 +50,7 @@ Successfully connected to Coinbase
 
 > **Use the same variable name everywhere.** In topic 06 we named it `url`, in small letters. Python treats `url` and `URL` as two different names. If you define one and use the other, you get `NameError: name 'URL' is not defined`.
 
-> **Result in our own Databricks workspace: to be added.** The same code was tested against a local secure server and it connected.
+> **Result in our project:** a live BTC-USD message from Coinbase was received on 2027-01-01. It is examined field by field in [topic 10](../10-data-inspection/README.md).
 
 ---
 
@@ -171,6 +171,6 @@ Not yet. It proves only that the secure connection can be opened. Subscribing, r
 
 ---
 
-**Where the project stands:** installed ✓ → imported ✓ → address ✓ → secure ✓ → async ✓ → connection test written ✓ → **next: subscribe and receive the first message**
+**Where the project stands:** installed ✓ → imported ✓ → address ✓ → secure ✓ → async ✓ → connection tested ✓ → **next: subscribe and receive the first message**
 
-[← 08 — asyncio](../08-asyncio/README.md) · [All fundamentals](../README.md)
+[← 08 — asyncio](../08-asyncio/README.md) · [All fundamentals](../README.md) · Next: [10 — Data inspection →](../10-data-inspection/README.md)
