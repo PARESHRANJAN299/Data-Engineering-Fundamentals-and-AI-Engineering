@@ -1,6 +1,6 @@
 # 13 — Structured, semi-structured and unstructured data
 
-[← 12 — Two types of watermarks](../12-two-watermarks/README.md) · [All fundamentals](../README.md)
+[← 12 — Two types of watermarks](../12-two-watermarks/README.md) · [All fundamentals](../README.md) · Next: [14 — Schema drift →](../14-schema-drift/README.md)
 
 > **Remember this:** *A form, a labelled box, a photograph.*
 
@@ -232,4 +232,4 @@ Not necessarily. With a fixed schema the new attribute may be dropped silently. 
 
 **Read more in this repo:** [Stage 1 syllabus, Topic 4: data structures and formats](../../2026-12-29/README.md) · [Data contracts (2026-12-11)](../../2026-12-11/README.md)
 
-[← 12 — Two types of watermarks](../12-two-watermarks/README.md) · [All fundamentals](../README.md)
+[← 12 — Two types of watermarks](../12-two-watermarks/README.md) · [All fundamentals](../README.md) · Next: [14 — Schema drift →](../14-schema-drift/README.md)

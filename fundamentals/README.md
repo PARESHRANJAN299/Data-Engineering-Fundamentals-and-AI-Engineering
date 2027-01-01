@@ -21,6 +21,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 11 | [Data granularity: what does one row represent?](./11-data-granularity/README.md) | "One row is one ..." | Completed |
 | 12 | [Two types of watermarks](./12-two-watermarks/README.md) | "Incremental = a bookmark, streaming = a closing door" | Completed |
 | 13 | [Structured, semi-structured and unstructured data](./13-data-structures/README.md) | "A form, a labelled box, a photograph" | Completed |
+| 14 | [Schema drift and schema enforcement](./14-schema-drift/README.md) | "Drift is the surprise, enforcement is the guard at the door" | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -60,6 +61,7 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Composite key, and how to prove the grain
 - [x] Incremental loading watermark vs streaming watermark
 - [x] Structured, semi-structured and unstructured data
+- [x] Schema drift and schema enforcement
 - [x] Standard library vs third-party packages
 
 **Still to verify:**
