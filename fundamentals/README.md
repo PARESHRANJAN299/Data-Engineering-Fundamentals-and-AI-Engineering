@@ -19,6 +19,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 09 | [First connection: can Databricks reach Coinbase?](./09-first-connection/README.md) | "Open the door, check it works, close the door. Data comes later" | Completed |
 | 10 | [Data inspection: understand before you store](./10-data-inspection/README.md) | "Look first, store second, transform last" | Completed (one open question) |
 | 11 | [Data granularity: what does one row represent?](./11-data-granularity/README.md) | "One row is one ..." | Completed |
+| 12 | [Two types of watermarks](./12-two-watermarks/README.md) | "Incremental = a bookmark, streaming = a closing door" | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -56,6 +57,7 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Data inspection: event, state, observation and identifiers
 - [x] Data granularity (grain)
 - [x] Composite key, and how to prove the grain
+- [x] Incremental loading watermark vs streaming watermark
 - [x] Standard library vs third-party packages
 
 **Still to verify:**

@@ -1,6 +1,6 @@
 # 11 — Data granularity: what does one row represent?
 
-[← 10 — Data inspection](../10-data-inspection/README.md) · [All fundamentals](../README.md)
+[← 10 — Data inspection](../10-data-inspection/README.md) · [All fundamentals](../README.md) · Next: [12 — Two types of watermarks →](../12-two-watermarks/README.md)
 
 > **Remember this:** *Before you touch a table, finish this sentence: "One row is one ..."*
 
@@ -348,4 +348,4 @@ One product in one hour.
 
 **Where the project stands:** first message received ✓ → data understood ✓ → grain defined ✓ → **next: store the raw messages**
 
-[← 10 — Data inspection](../10-data-inspection/README.md) · [All fundamentals](../README.md)
+[← 10 — Data inspection](../10-data-inspection/README.md) · [All fundamentals](../README.md) · Next: [12 — Two types of watermarks →](../12-two-watermarks/README.md)
