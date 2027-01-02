@@ -29,6 +29,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 19 | [Data profiling and notebook session memory](./19-data-profiling/README.md) | "Profile before you build, save before you leave" | Completed |
 | 20 | [Bounded data collection: volume, velocity and record size](./20-bounded-collection/README.md) | "Collect a little, measure it, then design" | Completed |
 | 21 | [From profiling to architecture: capacity planning](./21-capacity-planning/README.md) | "Every number answers a design question" | Completed |
+| 22 | [Source behaviour: six problems and their solutions](./22-source-behavior/README.md) | "Late, double, missing, cut off, too fast, crashed" | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -76,9 +77,11 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Data profiling checks, and notebook session memory
 - [x] Bounded data collection, volume, velocity and record size
 - [x] Capacity planning: from profiling to architecture
+- [x] Source behaviour: ordering, duplicates, gaps, reconnection, backpressure and recovery
 - [x] Standard library vs third-party packages
 
 **Still to verify:**
 - [ ] Whether `side` in the Coinbase ticker message means maker or taker ([how to test](./10-data-inspection/README.md#try-it-15-minutes))
 - [ ] Whether Coinbase numbers `trade_id` separately for each product ([why it matters](./16-keys-and-relationships/README.md#the-small-star-trade_id-pk))
+- [ ] Whether `trade_id` increases by exactly one in the Coinbase ticker feed ([why it matters](./22-source-behavior/README.md#watch-it-happen-three-problems-in-the-data))
 - [ ] Whether Free Edition can run a job on a custom 2X-Large configuration ([how to test](./03-serverless-compute/README.md#try-it-15-minutes))

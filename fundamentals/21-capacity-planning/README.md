@@ -1,6 +1,6 @@
 # 21 — From profiling to architecture: capacity planning
 
-[← 20 — Bounded collection](../20-bounded-collection/README.md) · [All fundamentals](../README.md)
+[← 20 — Bounded collection](../20-bounded-collection/README.md) · [All fundamentals](../README.md) · Next: [22 — Source behaviour →](../22-source-behavior/README.md)
 
 > **Remember this:** *Every number answers a design question.*
 
@@ -226,4 +226,4 @@ How fresh must the data be? Also: how long must it be kept, and how much loss is
 
 ---
 
-[← 20 — Bounded collection](../20-bounded-collection/README.md) · [All fundamentals](../README.md)
+[← 20 — Bounded collection](../20-bounded-collection/README.md) · [All fundamentals](../README.md) · Next: [22 — Source behaviour →](../22-source-behavior/README.md)

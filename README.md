@@ -30,7 +30,7 @@ New concepts are added regularly, organised one folder per day (`YYYY-MM-DD`).
 | [2026-12-29](./2026-12-29/) | Data Engineering Lifecycle · Stage 1 Generation — 10-topic syllabus and mastery tracker (SAT Bank running example) · Topic 2 animated deposit-flow architecture |
 | [2026-12-31](./2026-12-31/) | Warehouse → Lake → Lakehouse: the problems that led to each architecture |
 
-**Fundamentals:** [fundamentals](./fundamentals/) — platform concepts in study order, each with animated drill-downs, exercises and self-checks. So far: permission inheritance · group-based access management · serverless compute · Python libraries · import · WebSocket endpoint · SSL / TLS · asyncio · first connection · data inspection · data granularity · two types of watermarks · data structures · schema drift and enforcement · schema evolution · keys and relationships · cardinality · source documentation · data profiling · bounded data collection · capacity planning.
+**Fundamentals:** [fundamentals](./fundamentals/) — platform concepts in study order, each with animated drill-downs, exercises and self-checks. So far: permission inheritance · group-based access management · serverless compute · Python libraries · import · WebSocket endpoint · SSL / TLS · asyncio · first connection · data inspection · data granularity · two types of watermarks · data structures · schema drift and enforcement · schema evolution · keys and relationships · cardinality · source documentation · data profiling · bounded data collection · capacity planning · source behaviour.
 
 **Project roadmap:** [Project-Roadmap](./Project-Roadmap/) — the 7-step study approach and the 12-stage theory + practical plan, with animated diagrams.
 
