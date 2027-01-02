@@ -1,6 +1,6 @@
 # 20 — Bounded data collection: volume, velocity and record size
 
-[← 19 — Data profiling](../19-data-profiling/README.md) · [All fundamentals](../README.md)
+[← 19 — Data profiling](../19-data-profiling/README.md) · [All fundamentals](../README.md) · Next: [21 — Capacity planning →](../21-capacity-planning/README.md)
 
 > **Remember this:** *Collect a little, measure it, then design.*
 
@@ -256,4 +256,4 @@ The list would grow until the memory is full, a reset would lose everything, and
 
 ---
 
-[← 19 — Data profiling](../19-data-profiling/README.md) · [All fundamentals](../README.md)
+[← 19 — Data profiling](../19-data-profiling/README.md) · [All fundamentals](../README.md) · Next: [21 — Capacity planning →](../21-capacity-planning/README.md)

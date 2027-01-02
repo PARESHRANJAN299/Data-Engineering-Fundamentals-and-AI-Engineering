@@ -28,6 +28,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 18 | [Source documentation and unfamiliar data](./18-source-documentation/README.md) | "Look, trace, measure, ask, write, build" | Completed |
 | 19 | [Data profiling and notebook session memory](./19-data-profiling/README.md) | "Profile before you build, save before you leave" | Completed |
 | 20 | [Bounded data collection: volume, velocity and record size](./20-bounded-collection/README.md) | "Collect a little, measure it, then design" | Completed |
+| 21 | [From profiling to architecture: capacity planning](./21-capacity-planning/README.md) | "Every number answers a design question" | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -74,6 +75,7 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Source documentation, data profiling and data dictionary
 - [x] Data profiling checks, and notebook session memory
 - [x] Bounded data collection, volume, velocity and record size
+- [x] Capacity planning: from profiling to architecture
 - [x] Standard library vs third-party packages
 
 **Still to verify:**
