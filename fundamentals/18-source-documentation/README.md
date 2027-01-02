@@ -1,6 +1,6 @@
 # 18 — Source documentation and unfamiliar data
 
-[← 17 — Cardinality](../17-cardinality/README.md) · [All fundamentals](../README.md)
+[← 17 — Cardinality](../17-cardinality/README.md) · [All fundamentals](../README.md) · Next: [19 — Data profiling →](../19-data-profiling/README.md)
 
 > **Remember this:** *Look, trace, measure, ask, write, build.*
 
@@ -271,4 +271,4 @@ It is a *candidate*. Test it on all the data, and confirm that it is meant to be
 
 ---
 
-[← 17 — Cardinality](../17-cardinality/README.md) · [All fundamentals](../README.md)
+[← 17 — Cardinality](../17-cardinality/README.md) · [All fundamentals](../README.md) · Next: [19 — Data profiling →](../19-data-profiling/README.md)
