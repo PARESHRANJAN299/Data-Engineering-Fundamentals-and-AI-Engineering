@@ -27,6 +27,7 @@ Core platform concepts, one small topic at a time, in the order they come up whi
 | 17 | [Cardinality](./17-cardinality/README.md) | "Ask the question from both sides" | Completed |
 | 18 | [Source documentation and unfamiliar data](./18-source-documentation/README.md) | "Look, trace, measure, ask, write, build" | Completed |
 | 19 | [Data profiling and notebook session memory](./19-data-profiling/README.md) | "Profile before you build, save before you leave" | Completed |
+| 20 | [Bounded data collection: volume, velocity and record size](./20-bounded-collection/README.md) | "Collect a little, measure it, then design" | Completed |
 
 New topics are added here as the project moves forward. Read them in number order: each one builds on the one before.
 
@@ -72,6 +73,7 @@ New topics are added here as the project moves forward. Read them in number orde
 - [x] Cardinality: one-to-one, one-to-many and many-to-many
 - [x] Source documentation, data profiling and data dictionary
 - [x] Data profiling checks, and notebook session memory
+- [x] Bounded data collection, volume, velocity and record size
 - [x] Standard library vs third-party packages
 
 **Still to verify:**

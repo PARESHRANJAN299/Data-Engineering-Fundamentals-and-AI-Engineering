@@ -1,6 +1,6 @@
 # 19 — Data profiling and notebook session memory
 
-[← 18 — Source documentation](../18-source-documentation/README.md) · [All fundamentals](../README.md)
+[← 18 — Source documentation](../18-source-documentation/README.md) · [All fundamentals](../README.md) · Next: [20 — Bounded collection →](../20-bounded-collection/README.md)
 
 > **Remember this:** *Profile before you build. Save before you leave.*
 
@@ -234,4 +234,4 @@ They are lost, and the live stream does not repeat them. They should have been w
 
 ---
 
-[← 18 — Source documentation](../18-source-documentation/README.md) · [All fundamentals](../README.md)
+[← 18 — Source documentation](../18-source-documentation/README.md) · [All fundamentals](../README.md) · Next: [20 — Bounded collection →](../20-bounded-collection/README.md)
